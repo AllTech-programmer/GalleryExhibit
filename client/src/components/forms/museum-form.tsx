@@ -16,8 +16,14 @@ import type { MuseumWithExhibits, InsertMuseum } from '@shared/schema';
 import { z } from 'zod';
 
 const formSchema = insertMuseumSchema.extend({
-  latitude: z.coerce.number().min(-90).max(90),
-  longitude: z.coerce.number().min(-180).max(180),
+  latitude: z.string().min(1, "Latitude is required").refine((val) => {
+    const num = parseFloat(val);
+    return !isNaN(num) && num >= -90 && num <= 90;
+  }, "Latitude must be between -90 and 90"),
+  longitude: z.string().min(1, "Longitude is required").refine((val) => {
+    const num = parseFloat(val);
+    return !isNaN(num) && num >= -180 && num <= 180;
+  }, "Longitude must be between -180 and 180"),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -39,8 +45,8 @@ export default function MuseumForm({ museum, isOpen, onClose, onSuccess }: Museu
     defaultValues: {
       name: museum?.name || '',
       description: museum?.description || '',
-      latitude: museum ? parseFloat(museum.latitude) : 0,
-      longitude: museum ? parseFloat(museum.longitude) : 0,
+      latitude: museum ? museum.latitude : '',
+      longitude: museum ? museum.longitude : '',
     },
   });
 
@@ -75,12 +81,13 @@ export default function MuseumForm({ museum, isOpen, onClose, onSuccess }: Museu
   });
 
   const onSubmit = (data: FormData) => {
-    // Ensure latitude and longitude are numbers
+    // Keep latitude and longitude as strings (for decimal database fields)
     const submitData = {
       ...data,
-      latitude: parseFloat(data.latitude.toString()),
-      longitude: parseFloat(data.longitude.toString()),
+      latitude: data.latitude.toString(),
+      longitude: data.longitude.toString(),
     };
+    
     mutation.mutate(submitData);
   };
 
