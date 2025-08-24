@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Museums from "@/pages/museums";
 import Exhibits from "@/pages/exhibits";
 import Calendar from "@/pages/calendar";
+import Events from "@/pages/events";
 import AdminLogin from "@/pages/admin/login";
 import AdminDashboard from "@/pages/admin/dashboard";
 import AdminMuseums from "@/pages/admin/museums";
@@ -25,6 +26,7 @@ function Router() {
           <Route path="/museums" component={Museums} />
           <Route path="/exhibits" component={Exhibits} />
           <Route path="/calendar" component={Calendar} />
+          <Route path="/events" component={Events} />
           <Route path="/admin/login" component={AdminLogin} />
           <Route path="/admin/dashboard" component={AdminDashboard} />
           <Route path="/admin/museums" component={AdminMuseums} />

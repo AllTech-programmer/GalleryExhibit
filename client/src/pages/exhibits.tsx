@@ -5,13 +5,13 @@ import { Eye, Palette } from 'lucide-react';
 import AnimatedCard, { AnimatedCardGrid } from '@/components/ui/animated-card';
 import ExhibitDetailModal from '@/components/modals/exhibit-detail';
 import { useScrollReveal } from '@/hooks/use-animations';
-import type { Exhibit } from '@shared/schema';
+import type { ExhibitWithImages } from '@shared/schema';
 
 export default function Exhibits() {
   const scrollRef = useScrollReveal();
   const [selectedExhibit, setSelectedExhibit] = useState<string | null>(null);
   
-  const { data: exhibits, isLoading } = useQuery<Exhibit[]>({
+  const { data: exhibits, isLoading } = useQuery<ExhibitWithImages[]>({
     queryKey: ['/api/exhibits'],
   });
 
@@ -42,7 +42,7 @@ export default function Exhibits() {
           </div>
         ) : (
           <AnimatedCardGrid className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {exhibits?.map((exhibit: Exhibit, index: number) => (
+            {exhibits?.map((exhibit: ExhibitWithImages, index: number) => (
               <AnimatedCard 
                 key={exhibit.id}
                 delay={index * 0.1}
@@ -51,10 +51,18 @@ export default function Exhibits() {
               >
                 <div className="group cursor-pointer">
                   <div className="relative overflow-hidden rounded-xl">
-                    {/* Placeholder image - in real app this would come from exhibit data */}
-                    <div className="w-full h-64 bg-gradient-to-br from-museum-gold/30 to-blue-500/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                      <Palette className="text-gray-400 text-6xl" />
-                    </div>
+                    {exhibit.images && exhibit.images.length > 0 ? (
+                      <img
+                        src={exhibit.images[0].url}
+                        alt={exhibit.title}
+                        className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                        data-testid={`img-exhibit-${index}`}
+                      />
+                    ) : (
+                      <div className="w-full h-64 bg-gradient-to-br from-museum-gold/30 to-blue-500/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                        <Palette className="text-gray-400 text-6xl" />
+                      </div>
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                     <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                       <h3 className="text-xl font-semibold mb-2" data-testid={`text-exhibit-title-${index}`}>

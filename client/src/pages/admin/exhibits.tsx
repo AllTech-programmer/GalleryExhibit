@@ -11,10 +11,10 @@ import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { useScrollReveal } from '@/hooks/use-animations';
-import type { Exhibit, Museum } from '@shared/schema';
+import type { ExhibitWithImages, Museum } from '@shared/schema';
 
 export default function AdminExhibits() {
-  const [selectedExhibit, setSelectedExhibit] = useState<Exhibit | null>(null);
+  const [selectedExhibit, setSelectedExhibit] = useState<ExhibitWithImages | null>(null);
   const [showForm, setShowForm] = useState(false);
   const scrollRef = useScrollReveal();
   const { isAuthenticated } = useAuth();
@@ -111,7 +111,7 @@ export default function AdminExhibits() {
           </div>
         ) : (
           <AnimatedCardGrid className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {exhibits?.map((exhibit: Exhibit, index: number) => (
+            {exhibits?.map((exhibit: ExhibitWithImages, index: number) => (
               <AnimatedCard
                 key={exhibit.id}
                 delay={index * 0.1}
@@ -120,10 +120,19 @@ export default function AdminExhibits() {
               >
                 <div className="overflow-hidden">
                   <div className="relative">
-                    {/* Placeholder image area */}
-                    <div className="w-full h-48 bg-gradient-to-br from-museum-gold/30 to-blue-500/30 flex items-center justify-center">
-                      <Palette className="text-gray-400 text-6xl" />
-                    </div>
+                    {/* Exhibit image */}
+                    {exhibit.images && exhibit.images.length > 0 ? (
+                      <img
+                        src={exhibit.images[0].url}
+                        alt={exhibit.title}
+                        className="w-full h-48 object-cover"
+                        data-testid={`img-admin-exhibit-${index}`}
+                      />
+                    ) : (
+                      <div className="w-full h-48 bg-gradient-to-br from-museum-gold/30 to-blue-500/30 flex items-center justify-center">
+                        <Palette className="text-gray-400 text-6xl" />
+                      </div>
+                    )}
                     <div className="absolute top-4 right-4 flex space-x-2">
                       <Button
                         size="sm"

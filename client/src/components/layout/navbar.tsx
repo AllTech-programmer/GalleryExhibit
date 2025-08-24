@@ -28,7 +28,7 @@ export default function Navbar() {
     { href: '/', label: 'Home' },
     { href: '/museums', label: 'Museums' },
     { href: '/exhibits', label: 'Exhibits' },
-    { href: '/calendar', label: 'Events' },
+    { href: '/events', label: 'Events' },
   ];
 
   const adminNavItems = [

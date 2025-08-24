@@ -5,6 +5,7 @@ import { MapPin, Building2, Eye } from 'lucide-react';
 import AnimatedCard, { AnimatedCardGrid } from '@/components/ui/animated-card';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import MuseumMap from '@/components/ui/museum-map';
 import { useScrollReveal } from '@/hooks/use-animations';
 import type { MuseumWithExhibits } from '@shared/schema';
 
@@ -43,42 +44,23 @@ export default function Museums() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Card className="h-96">
-              <CardContent className="p-6 h-full">
-                <div className="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center relative overflow-hidden">
-                  <div className="absolute inset-0 opacity-20">
-                    <div className="w-full h-full bg-gradient-to-br from-blue-300 to-green-300" />
+            {museums && museums.length > 0 ? (
+              <MuseumMap 
+                museums={museums} 
+                onMuseumSelect={setSelectedMuseum}
+              />
+            ) : (
+              <Card className="h-96">
+                <CardContent className="p-6 h-full">
+                  <div className="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center">
+                    <div className="text-center" data-testid="map-loading">
+                      <MapPin className="text-red-500 text-4xl mb-2 mx-auto animate-pulse" />
+                      <p className="text-gray-700 font-medium">Loading Museums...</p>
+                    </div>
                   </div>
-                  <div className="relative z-10 text-center" data-testid="map-placeholder">
-                    <MapPin className="text-red-500 text-4xl mb-2 mx-auto animate-pulse" />
-                    <p className="text-gray-700 font-medium">Interactive Map</p>
-                    <p className="text-sm text-gray-500">Click pins to explore museums</p>
-                  </div>
-                  
-                  {/* Animated map pins */}
-                  {museums?.slice(0, 3).map((_, index) => (
-                    <motion.div
-                      key={index}
-                      className="absolute w-4 h-4 bg-red-500 rounded-full cursor-pointer hover:scale-125 transition-transform"
-                      style={{
-                        top: `${25 + index * 20}%`,
-                        left: `${30 + index * 15}%`,
-                      }}
-                      animate={{ 
-                        scale: [1, 1.2, 1],
-                        opacity: [0.8, 1, 0.8]
-                      }}
-                      transition={{ 
-                        duration: 2, 
-                        repeat: Infinity, 
-                        delay: index * 0.5 
-                      }}
-                      data-testid={`map-pin-${index}`}
-                    />
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            )}
           </motion.div>
 
           {/* Museums List */}

@@ -1,0 +1,49 @@
+My "Gallery Exhibit System" project has multiple, critical issues. It is not functioning as intended, and the fixes so far have been insufficient. I need a complete and thorough audit and fix of the entire system.
+
+Please address all of the following problems and then verify the system's functionality.
+
+1. Fix all Image Upload and Display Issues:
+
+Problem: I can select an image, but it does not appear on the system after saving. This affects museum items, exhibits, and announcements.
+
+Task:
+
+Backend: Ensure the backend uses a file upload middleware (like multer) correctly. It must save the uploaded image to a permanent, publicly accessible location. After saving, the backend must update the database with the correct, permanent URL of the image.
+
+Frontend: The frontend forms must be correctly configured to send the image data to the backend in the correct format (multipart/form-data). After receiving the URL from the backend, the frontend must display the image correctly.
+
+2. Fix all Frontend Form Submission and Interactivity Issues:
+
+Problem: Buttons like "Update Announcement" are not responding when clicked. This suggests a general bug in the form's submission or click handler.
+
+Task:
+
+Frontend: Review and correct the event handlers and state management for all forms (Museum, Exhibit, Announcement). Ensure that all form submissions correctly trigger an API call and handle the response.
+
+3. Implement and Test All Missing Features:
+
+Problem: The Google Maps, VR integration, and event scheduling features are not working or are incomplete.
+
+Task:
+
+Google Maps: Integrate a basic Google Maps or Leaflet map. Use the latitude and longitude from the database to plot the museum locations on the map.
+
+VR Integration: Create a simple but functional placeholder for the VR links. The frontend should display a button or link that uses the vr_link from the database.
+
+Event Scheduling: Implement the full calendar functionality. The admin panel should allow for creating, editing, and deleting events with a start and end time. The public page should display these events on a calendar.
+
+4. Perform a Complete Test Run:
+
+Task: After implementing all the fixes, provide a step-by-step guide for me to test the full system to ensure all parts are working. This guide should include:
+
+Authentication: Verify that admin login and access control works.
+
+Museums: Create a new museum, ensuring the latitude/longitude and image fields work correctly.
+
+Exhibits & Items: Create a new exhibit and then add an item with an image and a VR link to it. Verify that the image and link are saved and displayed correctly.
+
+Announcements: Create a new announcement with an image and verify that the form submits and the image is visible.
+
+Event Scheduling: Create a new event with a start and end time.
+
+Public View: Verify that all content (museums on the map, exhibits, items with images/VR, announcements, and events on the calendar) is visible on the public side of the application.

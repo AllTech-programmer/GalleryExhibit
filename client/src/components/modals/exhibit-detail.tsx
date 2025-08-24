@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { LoadingSpinner } from '@/components/ui/loading-overlay';
+import { VRButton } from '@/components/ui/vr-viewer';
 import type { ExhibitWithItems } from '@shared/schema';
 
 interface ExhibitDetailModalProps {
@@ -149,16 +150,12 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
                                 <p className="text-sm text-gray-200 mb-2" data-testid={`text-item-description-${index}`}>
                                   {item.description}
                                 </p>
-                                {item.vr_link && (
-                                  <Button
-                                    size="sm"
-                                    className="bg-blue-500 text-white hover:bg-blue-600"
-                                    data-testid={`button-vr-${index}`}
-                                  >
-                                    <Eye className="mr-1 h-3 w-3" />
-                                    View in VR
-                                  </Button>
-                                )}
+                                <VRButton
+                                  vrUrl={item.vr_link}
+                                  itemName={item.name}
+                                  variant="default"
+                                  size="sm"
+                                />
                               </div>
                             </div>
                           </Card>
