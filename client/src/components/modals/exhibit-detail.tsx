@@ -15,7 +15,7 @@ interface ExhibitDetailModalProps {
 }
 
 export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: ExhibitDetailModalProps) {
-  const { data: exhibit, isLoading, error } = useQuery({
+  const { data: exhibit, isLoading, error } = useQuery<ExhibitWithItems>({
     queryKey: ['/api/exhibits', exhibitId],
     enabled: isOpen && !!exhibitId,
   });
@@ -119,7 +119,7 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
                   
                   {exhibit.items.length > 0 ? (
                     <div className="grid md:grid-cols-3 gap-6">
-                      {exhibit.items.map((item, index) => (
+                      {exhibit.items.map((item: any, index: number) => (
                         <motion.div
                           key={item.id}
                           initial={{ opacity: 0, y: 20 }}

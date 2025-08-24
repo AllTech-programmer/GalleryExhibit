@@ -46,7 +46,7 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
     };
 
     const initializeMap = () => {
-      if (!mapRef.current || !window.google) return;
+      if (!mapRef.current || !window.google || !window.google.maps) return;
 
       // Initialize map
       const mapInstance = new window.google.maps.Map(mapRef.current, {
@@ -65,6 +65,7 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
       const directionsServiceInstance = new window.google.maps.DirectionsService();
       const directionsRendererInstance = new window.google.maps.DirectionsRenderer({
         suppressMarkers: false,
+        draggable: false,
         polylineOptions: {
           strokeColor: '#2563eb',
           strokeWeight: 4
