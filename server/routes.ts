@@ -20,7 +20,6 @@ import {
   insertExhibitSchema,
   insertItemSchema,
   insertItemImageSchema,
-  insertExhibitImageSchema,
   insertAnnouncementSchema,
   insertAnnouncementImageSchema,
   insertScheduleSchema
@@ -282,29 +281,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete('/api/item-images/:id', authenticateToken, requireStaff, async (req, res) => {
     try {
       const deleted = await storage.deleteItemImage(req.params.id);
-      if (!deleted) {
-        return res.status(404).json({ message: 'Image not found' });
-      }
-      res.status(204).send();
-    } catch (error: any) {
-      res.status(500).json({ message: error.message });
-    }
-  });
-
-  // Admin/Staff routes - Exhibit Images
-  app.post('/api/exhibit-images', authenticateToken, requireStaff, async (req, res) => {
-    try {
-      const imageData = insertExhibitImageSchema.parse(req.body);
-      const image = await storage.createExhibitImage(imageData);
-      res.status(201).json(image);
-    } catch (error: any) {
-      res.status(400).json({ message: error.message });
-    }
-  });
-
-  app.delete('/api/exhibit-images/:id', authenticateToken, requireStaff, async (req, res) => {
-    try {
-      const deleted = await storage.deleteExhibitImage(req.params.id);
       if (!deleted) {
         return res.status(404).json({ message: 'Image not found' });
       }

@@ -14,21 +14,19 @@ import ImageUpload from '@/components/ui/image-upload';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { insertExhibitSchema } from '@shared/schema';
-import type { Exhibit, Museum, ExhibitWithImages } from '@shared/schema';
+import type { Exhibit, Museum } from '@shared/schema';
 
 type FormData = typeof insertExhibitSchema._type;
 
 interface ExhibitFormProps {
-  exhibit?: ExhibitWithImages | null;
+  exhibit?: Exhibit | null;
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
 }
 
 export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: ExhibitFormProps) {
-  const [uploadedImages, setUploadedImages] = useState<string[]>(
-    (exhibit as any)?.images?.map((img: any) => img.url) || []
-  );
+  const [uploadedImages, setUploadedImages] = useState<string[]>([]);
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const isEditing = !!exhibit;
@@ -48,57 +46,18 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
     },
   });
 
-  const handleImageCreation = async (exhibitId: string) => {
-    for (const url of uploadedImages) {
-      await apiRequest('POST', '/api/exhibit-images', {
-        exhibit_id: exhibitId,
-        url,
-      });
-    }
-  };
-
-  const handleImageUpdates = async (exhibitId: string) => {
-    const existingUrls = (exhibit as any)?.images?.map((img: any) => img.url) || [];
-    const newUrls = uploadedImages.filter(url => !existingUrls.includes(url));
-    const removedImages = (exhibit as any)?.images?.filter((img: any) => !uploadedImages.includes(img.url)) || [];
-
-    // Remove deleted images
-    for (const image of removedImages) {
-      await apiRequest('DELETE', `/api/exhibit-images/${image.id}`, undefined);
-    }
-
-    // Add new images
-    for (const url of newUrls) {
-      await apiRequest('POST', '/api/exhibit-images', {
-        exhibit_id: exhibitId,
-        url,
-      });
-    }
-  };
-
   const mutation = useMutation({
     mutationFn: async (data: FormData) => {
       if (isEditing && exhibit) {
         const response = await apiRequest('PUT', `/api/exhibits/${exhibit.id}`, data);
-        const updatedExhibit = await response.json();
-        
-        // Handle image updates separately
-        await handleImageUpdates(updatedExhibit.id);
-        
-        return updatedExhibit;
+        return response.json();
       } else {
         const response = await apiRequest('POST', '/api/exhibits', data);
-        const newExhibit = await response.json();
-        
-        // Create image associations
-        await handleImageCreation(newExhibit.id);
-        
-        return newExhibit;
+        return response.json();
       }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/exhibits'] });
-      setUploadedImages([]);
       toast({
         title: isEditing ? "Exhibit updated" : "Exhibit created",
         description: isEditing 
@@ -192,7 +151,7 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
                         <SelectValue placeholder="Select Museum" />
                       </SelectTrigger>
                       <SelectContent>
-                        {(museums as Museum[])?.map((museum: Museum) => (
+                        {museums?.map((museum: Museum) => (
                           <SelectItem key={museum.id} value={museum.id}>
                             {museum.name}
                           </SelectItem>
