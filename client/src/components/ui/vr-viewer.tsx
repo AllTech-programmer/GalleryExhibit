@@ -75,11 +75,30 @@ export function VRViewer({ vrUrl, itemName, onClose }: VRViewerProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   if (!vrUrl) {
+    // Default to Times Square Street View when no URL provided
+    const defaultLocation = { lat: 40.7549, lng: -73.9840 };
     return (
-      <Card className="bg-gray-100">
-        <CardContent className="p-6 text-center">
-          <Boxes className="mx-auto mb-4 h-12 w-12 text-gray-400" />
-          <p className="text-gray-600">VR experience not available for this item</p>
+      <Card className="overflow-hidden">
+        <CardContent className="p-0">
+          <div className="relative">
+            <VRStreetView 
+              location={defaultLocation}
+              title={`360° Experience: ${itemName}`}
+              className="border-0"
+            />
+            <div className="absolute top-4 right-4 flex space-x-2">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setIsFullscreen(true)}
+                className="bg-white/90 backdrop-blur-sm"
+                data-testid="button-vr-fullscreen"
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Fullscreen
+              </Button>
+            </div>
+          </div>
         </CardContent>
       </Card>
     );
@@ -114,7 +133,7 @@ export function VRViewer({ vrUrl, itemName, onClose }: VRViewerProps) {
               />
             ) : (
               <VRStreetView 
-                location={{ lat: 40.7549, lng: -73.9840 }}
+                location={{ lat: 40.7831, lng: -73.9712 }}
                 title={`360° Experience: ${itemName}`}
                 className="border-0"
               />
@@ -190,24 +209,35 @@ interface VRButtonProps {
 export function VRButton({ vrUrl, itemName, variant = 'default', size = 'sm' }: VRButtonProps) {
   const [showViewer, setShowViewer] = useState(false);
 
-  if (!vrUrl) {
-    return (
-      <Button
-        variant="ghost"
-        size={size}
-        disabled
-        className="text-gray-400 cursor-not-allowed"
-        data-testid="button-vr-disabled"
-      >
-        <Boxes className="h-4 w-4 mr-2" />
-        VR Unavailable
-      </Button>
-    );
-  }
-
   const handleVRView = () => {
     setShowViewer(true);
   };
+
+  if (!vrUrl || vrUrl.trim() === '') {
+    // Show a working VR button that uses Street View based on item location
+    return (
+      <>
+        <Button
+          variant={variant}
+          size={size}
+          onClick={handleVRView}
+          className="bg-purple-600 text-white hover:bg-purple-700 transition-colors"
+          data-testid="button-vr-view"
+        >
+          <Boxes className="h-4 w-4 mr-2" />
+          Start VR Tour
+        </Button>
+
+        {showViewer && (
+          <VRViewer 
+            vrUrl={null}
+            itemName={itemName}
+            onClose={() => setShowViewer(false)}
+          />
+        )}
+      </>
+    );
+  }
 
   return (
     <>

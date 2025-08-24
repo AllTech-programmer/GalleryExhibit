@@ -36,16 +36,11 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
       }
 
       const script = document.createElement('script');
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${import.meta.env.VITE_GOOGLE_MAPS_API_KEY}&libraries=places,directions`;
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${import.meta.env.VITE_GOOGLE_MAPS_API_KEY}&libraries=places&callback=initGoogleMap`;
       script.async = true;
       script.defer = true;
       
       window.initGoogleMap = initializeMap;
-      script.onload = () => {
-        if (window.google) {
-          initializeMap();
-        }
-      };
       
       document.head.appendChild(script);
     };
@@ -140,12 +135,15 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
     }
 
     // Global function for direction selection from info window
-    window.selectMuseumForDirections = (museumId: string) => {
+    // Store reference for cleanup
+    mapInstance.selectMuseumForDirections = (museumId: string) => {
       const museum = museums.find(m => m.id === museumId);
       if (museum) {
         setSelectedMuseum(museum);
       }
     };
+    
+    window.selectMuseumForDirections = mapInstance.selectMuseumForDirections;
   };
 
   const calculateRoute = () => {
@@ -191,6 +189,8 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
   const clearRoute = () => {
     if (directionsRenderer) {
       directionsRenderer.setDirections({ routes: [] });
+      directionsRenderer.setMap(null);
+      directionsRenderer.setMap(map);
     }
     setRouteInfo(null);
     setSelectedMuseum(null);
