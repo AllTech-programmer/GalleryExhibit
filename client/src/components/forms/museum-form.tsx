@@ -75,7 +75,13 @@ export default function MuseumForm({ museum, isOpen, onClose, onSuccess }: Museu
   });
 
   const onSubmit = (data: FormData) => {
-    mutation.mutate(data);
+    // Ensure latitude and longitude are numbers
+    const submitData = {
+      ...data,
+      latitude: parseFloat(data.latitude.toString()),
+      longitude: parseFloat(data.longitude.toString()),
+    };
+    mutation.mutate(submitData);
   };
 
   if (!isOpen) return null;
