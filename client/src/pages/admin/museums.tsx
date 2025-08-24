@@ -10,6 +10,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { useScrollReveal } from '@/hooks/use-animations';
+import { AdminNav } from '@/components/layout/admin-nav';
 import type { MuseumWithExhibits, InsertMuseum } from '@shared/schema';
 
 export default function AdminMuseums() {
@@ -63,7 +64,9 @@ export default function AdminMuseums() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+      <AdminNav />
+      <div className="min-h-screen bg-white">
       <div className="container mx-auto px-6 py-8">
         <motion.div
           ref={scrollRef}
@@ -196,6 +199,7 @@ export default function AdminMuseums() {
           onSuccess={handleFormSuccess}
         />
       )}
-    </div>
+      </div>
+    </>
   );
 }

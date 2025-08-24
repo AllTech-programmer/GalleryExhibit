@@ -11,6 +11,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { useScrollReveal } from '@/hooks/use-animations';
+import { AdminNav } from '@/components/layout/admin-nav';
 import { format } from 'date-fns';
 import type { AnnouncementWithImages } from '@shared/schema';
 
@@ -64,7 +65,9 @@ export default function AdminAnnouncements() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+      <AdminNav />
+      <div className="min-h-screen bg-white">
       <div className="container mx-auto px-6 py-8">
         <motion.div
           ref={scrollRef}
@@ -223,5 +226,6 @@ export default function AdminAnnouncements() {
         />
       )}
     </div>
+    </>
   );
 }

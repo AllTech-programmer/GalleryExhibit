@@ -206,9 +206,7 @@ export function VRButton({ vrUrl, itemName, variant = 'default', size = 'sm' }: 
   }
 
   const handleVRView = () => {
-    // For demonstration, open in new window
-    // In production, this could integrate with WebXR or dedicated VR viewers
-    window.open(vrUrl, '_blank', 'width=1200,height=800');
+    setShowViewer(true);
   };
 
   return (
@@ -221,8 +219,16 @@ export function VRButton({ vrUrl, itemName, variant = 'default', size = 'sm' }: 
         data-testid="button-vr-view"
       >
         <Boxes className="h-4 w-4 mr-2" />
-        View in VR
+        Start VR Tour
       </Button>
+
+      {showViewer && (
+        <VRViewer 
+          vrUrl={vrUrl}
+          itemName={itemName}
+          onClose={() => setShowViewer(false)}
+        />
+      )}
     </>
   );
 }
