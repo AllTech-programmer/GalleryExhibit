@@ -30,19 +30,7 @@ export default function ImageUpload({
     formData.append('image', file);
 
     try {
-      const token = localStorage.getItem('auth_token');
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        },
-        body: formData
-      });
-
-      if (!response.ok) {
-        throw new Error('Upload failed');
-      }
-
+      const response = await apiRequest('POST', '/api/upload', formData);
       const data = await response.json();
       return data.url;
     } catch (error) {
