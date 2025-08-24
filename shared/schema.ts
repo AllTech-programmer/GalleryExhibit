@@ -58,6 +58,14 @@ export const announcements = pgTable("announcements", {
   published_at: timestamp("published_at").notNull().default(sql`now()`),
 });
 
+export const exhibitImages = pgTable("exhibit_images", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  exhibit_id: varchar("exhibit_id").notNull().references(() => exhibits.id, { onDelete: 'cascade' }),
+  url: text("url").notNull(),
+  is_featured: boolean("is_featured").notNull().default(false),
+  created_at: timestamp("created_at").notNull().default(sql`now()`),
+});
+
 export const announcementImages = pgTable("announcement_images", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   announcement_id: varchar("announcement_id").notNull().references(() => announcements.id, { onDelete: 'cascade' }),
@@ -89,6 +97,7 @@ export const exhibitsRelations = relations(exhibits, ({ one, many }) => ({
     references: [museums.id],
   }),
   items: many(items),
+  images: many(exhibitImages),
 }));
 
 export const itemsRelations = relations(items, ({ one, many }) => ({
@@ -108,6 +117,13 @@ export const itemImagesRelations = relations(itemImages, ({ one }) => ({
 
 export const announcementsRelations = relations(announcements, ({ many }) => ({
   images: many(announcementImages),
+}));
+
+export const exhibitImagesRelations = relations(exhibitImages, ({ one }) => ({
+  exhibit: one(exhibits, {
+    fields: [exhibitImages.exhibit_id],
+    references: [exhibits.id],
+  }),
 }));
 
 export const announcementImagesRelations = relations(announcementImages, ({ one }) => ({
@@ -155,6 +171,13 @@ export const insertItemImageSchema = createInsertSchema(itemImages).omit({
 
 export const selectItemImageSchema = createSelectSchema(itemImages);
 
+export const insertExhibitImageSchema = createInsertSchema(exhibitImages).omit({
+  id: true,
+  created_at: true,
+});
+
+export const selectExhibitImageSchema = createSelectSchema(exhibitImages);
+
 export const insertAnnouncementSchema = createInsertSchema(announcements).omit({
   id: true,
 });
@@ -186,6 +209,8 @@ export type InsertItem = z.infer<typeof insertItemSchema>;
 export type Item = typeof items.$inferSelect;
 export type InsertItemImage = z.infer<typeof insertItemImageSchema>;
 export type ItemImage = typeof itemImages.$inferSelect;
+export type InsertExhibitImage = z.infer<typeof insertExhibitImageSchema>;
+export type ExhibitImage = typeof exhibitImages.$inferSelect;
 export type InsertAnnouncement = z.infer<typeof insertAnnouncementSchema>;
 export type Announcement = typeof announcements.$inferSelect;
 export type InsertAnnouncementImage = z.infer<typeof insertAnnouncementImageSchema>;
@@ -201,6 +226,10 @@ export type MuseumWithExhibits = Museum & {
 export type ExhibitWithItems = Exhibit & {
   museum: Museum;
   items: (Item & { images: ItemImage[] })[];
+};
+
+export type ExhibitWithImages = Exhibit & {
+  images: ExhibitImage[];
 };
 
 export type AnnouncementWithImages = Announcement & {

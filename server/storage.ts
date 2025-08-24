@@ -1,9 +1,10 @@
 import { 
-  users, museums, exhibits, items, itemImages, announcements, announcementImages, schedules,
+  users, museums, exhibits, items, itemImages, exhibitImages, announcements, announcementImages, schedules,
   type User, type InsertUser, type Museum, type InsertMuseum, 
-  type Exhibit, type InsertExhibit, type Item, type InsertItem,
-  type ItemImage, type InsertItemImage, type Announcement, type InsertAnnouncement,
-  type AnnouncementImage, type InsertAnnouncementImage, type Schedule, type InsertSchedule,
+  type Exhibit, type InsertExhibit, type ExhibitImage, type InsertExhibitImage, type ExhibitWithImages,
+  type Item, type InsertItem, type ItemImage, type InsertItemImage, 
+  type Announcement, type InsertAnnouncement, type AnnouncementImage, type InsertAnnouncementImage, 
+  type Schedule, type InsertSchedule,
   type MuseumWithExhibits, type ExhibitWithItems, type AnnouncementWithImages
 } from "@shared/schema";
 import { db } from "./db";
@@ -24,7 +25,7 @@ export interface IStorage {
   deleteMuseum(id: string): Promise<boolean>;
 
   // Exhibit operations
-  getExhibits(): Promise<Exhibit[]>;
+  getExhibits(): Promise<ExhibitWithImages[]>;
   getExhibit(id: string): Promise<ExhibitWithItems | undefined>;
   getExhibitsByMuseum(museumId: string): Promise<Exhibit[]>;
   createExhibit(exhibit: InsertExhibit): Promise<Exhibit>;
@@ -41,6 +42,10 @@ export interface IStorage {
   getItemImages(itemId: string): Promise<ItemImage[]>;
   createItemImage(image: InsertItemImage): Promise<ItemImage>;
   deleteItemImage(id: string): Promise<boolean>;
+
+  // Exhibit Image operations
+  createExhibitImage(image: InsertExhibitImage): Promise<ExhibitImage>;
+  deleteExhibitImage(id: string): Promise<boolean>;
 
   // Announcement operations
   getAnnouncements(): Promise<AnnouncementWithImages[]>;
@@ -116,8 +121,13 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Exhibit operations
-  async getExhibits(): Promise<Exhibit[]> {
-    return await db.select().from(exhibits).orderBy(desc(exhibits.created_at));
+  async getExhibits(): Promise<ExhibitWithImages[]> {
+    return await db.query.exhibits.findMany({
+      with: {
+        images: true,
+      },
+      orderBy: desc(exhibits.created_at),
+    });
   }
 
   async getExhibit(id: string): Promise<ExhibitWithItems | undefined> {
@@ -185,6 +195,17 @@ export class DatabaseStorage implements IStorage {
 
   async deleteItemImage(id: string): Promise<boolean> {
     const result = await db.delete(itemImages).where(eq(itemImages.id, id));
+    return (result.rowCount || 0) > 0;
+  }
+
+  // Exhibit Image operations
+  async createExhibitImage(image: InsertExhibitImage): Promise<ExhibitImage> {
+    const [newImage] = await db.insert(exhibitImages).values(image).returning();
+    return newImage;
+  }
+
+  async deleteExhibitImage(id: string): Promise<boolean> {
+    const result = await db.delete(exhibitImages).where(eq(exhibitImages.id, id));
     return (result.rowCount || 0) > 0;
   }
 

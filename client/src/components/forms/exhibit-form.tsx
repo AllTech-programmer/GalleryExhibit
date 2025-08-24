@@ -14,19 +14,21 @@ import ImageUpload from '@/components/ui/image-upload';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { insertExhibitSchema } from '@shared/schema';
-import type { Exhibit, Museum } from '@shared/schema';
+import type { Exhibit, Museum, ExhibitWithImages } from '@shared/schema';
 
 type FormData = typeof insertExhibitSchema._type;
 
 interface ExhibitFormProps {
-  exhibit?: Exhibit | null;
+  exhibit?: ExhibitWithImages | null;
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
 }
 
 export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: ExhibitFormProps) {
-  const [uploadedImages, setUploadedImages] = useState<string[]>([]);
+  const [uploadedImages, setUploadedImages] = useState<string[]>(
+    exhibit?.images?.map(img => img.url) || []
+  );
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const isEditing = !!exhibit;
@@ -50,10 +52,20 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
     mutationFn: async (data: FormData) => {
       if (isEditing && exhibit) {
         const response = await apiRequest('PUT', `/api/exhibits/${exhibit.id}`, data);
-        return response.json();
+        const updatedExhibit = await response.json();
+        
+        // Handle image updates separately
+        await handleImageUpdates(updatedExhibit.id);
+        
+        return updatedExhibit;
       } else {
         const response = await apiRequest('POST', '/api/exhibits', data);
-        return response.json();
+        const newExhibit = await response.json();
+        
+        // Create image associations
+        await handleImageCreation(newExhibit.id);
+        
+        return newExhibit;
       }
     },
     onSuccess: () => {
@@ -74,6 +86,34 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
       });
     },
   });
+
+  const handleImageCreation = async (exhibitId: string) => {
+    for (const url of uploadedImages) {
+      await apiRequest('POST', '/api/exhibit-images', {
+        exhibit_id: exhibitId,
+        url,
+      });
+    }
+  };
+
+  const handleImageUpdates = async (exhibitId: string) => {
+    const existingUrls = exhibit?.images?.map(img => img.url) || [];
+    const newUrls = uploadedImages.filter(url => !existingUrls.includes(url));
+    const removedImages = exhibit?.images?.filter(img => !uploadedImages.includes(img.url)) || [];
+
+    // Remove deleted images
+    for (const image of removedImages) {
+      await apiRequest('DELETE', `/api/exhibit-images/${image.id}`, undefined);
+    }
+
+    // Add new images
+    for (const url of newUrls) {
+      await apiRequest('POST', '/api/exhibit-images', {
+        exhibit_id: exhibitId,
+        url,
+      });
+    }
+  };
 
   const onSubmit = (data: FormData) => {
     mutation.mutate(data);
