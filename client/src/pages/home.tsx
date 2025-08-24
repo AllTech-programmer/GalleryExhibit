@@ -9,7 +9,7 @@ import type { AnnouncementWithImages } from '@shared/schema';
 export default function Home() {
   const scrollRef = useScrollReveal();
   
-  const { data: announcements, isLoading } = useQuery({
+  const { data: announcements, isLoading } = useQuery<AnnouncementWithImages[]>({
     queryKey: ['/api/announcements'],
   });
 

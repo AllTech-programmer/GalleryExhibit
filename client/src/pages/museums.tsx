@@ -12,7 +12,7 @@ export default function Museums() {
   const scrollRef = useScrollReveal();
   const [selectedMuseum, setSelectedMuseum] = useState<MuseumWithExhibits | null>(null);
   
-  const { data: museums, isLoading } = useQuery({
+  const { data: museums, isLoading } = useQuery<MuseumWithExhibits[]>({
     queryKey: ['/api/museums'],
   });
 

@@ -20,22 +20,22 @@ export default function AdminDashboard() {
   const staggerRef = useStaggeredAnimation(100);
   const { user, isAuthenticated } = useAuth();
 
-  const { data: museums } = useQuery({
+  const { data: museums } = useQuery<any[]>({
     queryKey: ['/api/museums'],
     enabled: isAuthenticated,
   });
 
-  const { data: exhibits } = useQuery({
+  const { data: exhibits } = useQuery<any[]>({
     queryKey: ['/api/exhibits'],
     enabled: isAuthenticated,
   });
 
-  const { data: announcements } = useQuery({
+  const { data: announcements } = useQuery<any[]>({
     queryKey: ['/api/announcements'],
     enabled: isAuthenticated,
   });
 
-  const { data: schedules } = useQuery({
+  const { data: schedules } = useQuery<any[]>({
     queryKey: ['/api/schedules'],
     enabled: isAuthenticated,
   });

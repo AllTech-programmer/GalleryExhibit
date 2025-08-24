@@ -112,7 +112,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteMuseum(id: string): Promise<boolean> {
     const result = await db.delete(museums).where(eq(museums.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   // Exhibit operations
@@ -150,7 +150,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteExhibit(id: string): Promise<boolean> {
     const result = await db.delete(exhibits).where(eq(exhibits.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   // Item operations
@@ -170,7 +170,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteItem(id: string): Promise<boolean> {
     const result = await db.delete(items).where(eq(items.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   // Item Image operations
@@ -185,7 +185,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteItemImage(id: string): Promise<boolean> {
     const result = await db.delete(itemImages).where(eq(itemImages.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   // Announcement operations
@@ -219,7 +219,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteAnnouncement(id: string): Promise<boolean> {
     const result = await db.delete(announcements).where(eq(announcements.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   // Announcement Image operations
@@ -230,7 +230,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteAnnouncementImage(id: string): Promise<boolean> {
     const result = await db.delete(announcementImages).where(eq(announcementImages.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   // Schedule operations
@@ -250,7 +250,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteSchedule(id: string): Promise<boolean> {
     const result = await db.delete(schedules).where(eq(schedules.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 }
 

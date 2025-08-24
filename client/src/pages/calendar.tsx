@@ -12,7 +12,7 @@ export default function Calendar() {
   const scrollRef = useScrollReveal();
   const [currentDate, setCurrentDate] = useState(new Date());
   
-  const { data: schedules, isLoading } = useQuery({
+  const { data: schedules, isLoading } = useQuery<Schedule[]>({
     queryKey: ['/api/schedules'],
   });
 

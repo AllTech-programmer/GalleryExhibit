@@ -11,7 +11,7 @@ export default function Exhibits() {
   const scrollRef = useScrollReveal();
   const [selectedExhibit, setSelectedExhibit] = useState<string | null>(null);
   
-  const { data: exhibits, isLoading } = useQuery({
+  const { data: exhibits, isLoading } = useQuery<Exhibit[]>({
     queryKey: ['/api/exhibits'],
   });
 
