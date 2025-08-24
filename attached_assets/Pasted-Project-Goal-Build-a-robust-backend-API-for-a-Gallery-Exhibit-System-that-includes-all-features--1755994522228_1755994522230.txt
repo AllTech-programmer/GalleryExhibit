@@ -1,0 +1,121 @@
+Project Goal: Build a robust backend API for a "Gallery Exhibit System" that includes all features: museum and exhibit management, a calendar for events, location mapping with VR integration, and a comprehensive admin panel. The API must handle CRUD operations for all content and manage different user roles.
+
+Technology Stack:
+
+Language & Framework: Node.js with Express.js.
+
+Database: PostgreSQL.
+
+Authentication: JWT for secure, role-based access.
+
+Database Schema:
+
+users Table: id, username, password_hash, email, role (enum: 'admin', 'staff', 'researcher', 'visitor'), created_at.
+
+museums Table: id, name, description, latitude, longitude.
+
+exhibits Table: id, title, description, category, museum_id.
+
+items Table: id, exhibit_id, name, description. Add a new field: vr_link (String, URL for VR content).
+
+item_images Table: id, item_id (Foreign Key), url (String), is_featured (Boolean). This will allow an item to have multiple images, with one designated as the main one.
+
+announcements Table: id, title, content, published_at.
+
+announcement_images Table: id, announcement_id (Foreign Key), url.
+
+schedules Table: id, title, start_time, end_time, location.
+
+API Endpoints (Revised):
+The API must support full CRUD operations (POST, GET, PUT, DELETE) for all content types, including text, images, and VR links.
+
+Public Endpoints:
+
+GET /api/museums: List all museums. Include latitude and longitude for mapping.
+
+GET /api/exhibits: List all exhibits.
+
+GET /api/exhibits/:id: Get a specific exhibit, its items, and their associated images and VR links.
+
+GET /api/announcements: List announcements with their images.
+
+GET /api/schedules: Get the event calendar.
+
+Admin/Staff (CRUD) Endpoints: These endpoints require a valid JWT token from an 'admin' or 'staff' user.
+
+Museums: POST, PUT, DELETE to add, edit, or delete museum entries.
+
+Exhibits: POST, PUT, DELETE to manage exhibits.
+
+Items: POST, PUT, DELETE to add, edit, or delete items. The PUT endpoint should allow for updating the vr_link.
+
+Item Images: POST, DELETE for uploading new images to an item and removing existing ones.
+
+Announcements: POST, PUT, DELETE to manage announcements.
+
+Announcement Images: POST, DELETE to upload and delete images related to announcements.
+
+Schedules: POST, PUT, DELETE to manage the event calendar.
+
+Authentication:
+
+POST /api/auth/login: Authenticate users.
+
+Additional Instructions:
+
+Create a dedicated route for handling image uploads that returns the secure URL of the stored image.
+
+Ensure all data relationships are correctly implemented in the database queries.
+
+Frontend Prompt for "Gallery Exhibit System" (Revised)
+Project Goal: Build a responsive and intuitive frontend for the "Gallery Exhibit System." This application will provide a public-facing gallery and a secured admin panel for content management, consuming the backend API.
+
+Technology Stack:
+
+Framework: React with Vite.
+
+Styling: Tailwind CSS.
+
+Routing: react-router-dom.
+
+Key Features and Pages:
+
+Public Pages:
+
+Home Page: Displays recent announcements with their images.
+
+Museum & Mapping Page: Shows a list of museums. Integrate a map component (e.g., using Leaflet or Mapbox) that plots museum locations using the latitude and longitude from the API. Clicking a pin should show museum details. Add a placeholder for VR integration, such as a button labeled "Take a Virtual Tour" that links to the VR content URL from the API.
+
+Exhibits & Items Browsing: Users can browse exhibits and view items. The item detail page should show all associated images in a gallery format. If a VR link exists, display a prominent button or section to access the VR experience.
+
+Calendar: A clean calendar view of all scheduled events.
+
+Admin Panel (Secured):
+
+A secure login page for Admin and Staff users.
+
+A central dashboard for content management.
+
+Museum Management: A full CRUD interface for museums. The form should include fields for name, description, and location coordinates.
+
+Exhibits & Items Management:
+
+An interface to add, edit, and delete exhibits.
+
+A sub-interface to manage items within an exhibit. This form must include fields for item name, description, an image uploader, and a field to paste the VR content URL. The image uploader should allow for adding multiple images.
+
+Announcements Management:
+
+A CRUD interface for announcements.
+
+The form for adding/editing announcements must include a text area for the content and an image uploader to add or remove images.
+
+Mobile Responsiveness:
+
+The entire application must be fully responsive, adapting seamlessly to desktop, tablet, and mobile screens.
+
+Additional Instructions:
+
+The admin panel's image upload component should be a key feature, sending images to the backend and handling the response to get the image URL.
+
+The VR integration should be a simple but clear user interface element that accesses the VR link provided by the backend.
