@@ -3,11 +3,72 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, Boxes, X, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import VRStreetView from '@/components/ui/vr-street-view';
 
 interface VRViewerProps {
   vrUrl?: string;
   itemName: string;
   onClose?: () => void;
+}
+
+// Helper function to extract coordinates from URL
+function extractLocationFromUrl(url: string): { lat: number; lng: number } {
+  // Try various URL formats
+  let latMatch: RegExpMatchArray | null = null;
+  let lngMatch: RegExpMatchArray | null = null;
+  
+  // Format: lat=X&lng=Y or cbll=lat,lng
+  const cbllMatch = url.match(/cbll=([^&]+)/);
+  if (cbllMatch) {
+    const coords = cbllMatch[1].split(',');
+    if (coords.length === 2) {
+      return {
+        lat: parseFloat(coords[0]),
+        lng: parseFloat(coords[1])
+      };
+    }
+  }
+  
+  // Format: @lat,lng
+  const atMatch = url.match(/@([^,]+),([^,&]+)/);
+  if (atMatch) {
+    return {
+      lat: parseFloat(atMatch[1]),
+      lng: parseFloat(atMatch[2])
+    };
+  }
+  
+  // Format: q=lat,lng
+  const qMatch = url.match(/q=([^,&]+),([^&]+)/);
+  if (qMatch) {
+    return {
+      lat: parseFloat(qMatch[1]),
+      lng: parseFloat(qMatch[2])
+    };
+  }
+  
+  // Format: !3dLAT!4dLNG
+  const bangMatch = url.match(/!3d([^!]+)!4d([^!]+)/);
+  if (bangMatch) {
+    return {
+      lat: parseFloat(bangMatch[1]),
+      lng: parseFloat(bangMatch[2])
+    };
+  }
+  
+  // Original format: lat=X&lng=Y
+  latMatch = url.match(/lat=([^&]+)/);
+  lngMatch = url.match(/lng=([^&]+)/);
+  
+  if (latMatch && lngMatch) {
+    return {
+      lat: parseFloat(latMatch[1]),
+      lng: parseFloat(lngMatch[1])
+    };
+  }
+  
+  // Default to Times Square if can't extract
+  return { lat: 40.7549, lng: -73.9840 };
 }
 
 export function VRViewer({ vrUrl, itemName, onClose }: VRViewerProps) {
@@ -37,7 +98,13 @@ export function VRViewer({ vrUrl, itemName, onClose }: VRViewerProps) {
       <Card className="overflow-hidden">
         <CardContent className="p-0">
           <div className="relative">
-            {vrUrl.includes('pannellum.org') || vrUrl.includes('360') || vrUrl.includes('pano') ? (
+            {vrUrl.includes('street-view') || vrUrl.includes('google') || vrUrl.includes('maps') ? (
+              <VRStreetView 
+                location={extractLocationFromUrl(vrUrl)}
+                title={`360° View: ${itemName}`}
+                className="border-0"
+              />
+            ) : vrUrl.includes('pannellum.org') || vrUrl.includes('360') || vrUrl.includes('pano') ? (
               <iframe
                 src={vrUrl}
                 className="w-full h-64 border-0"
@@ -46,23 +113,11 @@ export function VRViewer({ vrUrl, itemName, onClose }: VRViewerProps) {
                 data-testid="vr-iframe"
               />
             ) : (
-              <div className="w-full h-64 bg-gradient-to-br from-blue-100 to-purple-100 flex flex-col items-center justify-center p-8">
-                <div className="text-center">
-                  <Boxes className="mx-auto mb-4 h-12 w-12 text-blue-500" />
-                  <h3 className="text-lg font-semibold mb-2">360° Experience</h3>
-                  <p className="text-gray-600 mb-4 text-sm">Immersive virtual tour available</p>
-                  <a 
-                    href={vrUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
-                    data-testid="link-vr-external"
-                  >
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    Open VR Tour
-                  </a>
-                </div>
-              </div>
+              <VRStreetView 
+                location={{ lat: 40.7549, lng: -73.9840 }}
+                title={`360° Experience: ${itemName}`}
+                className="border-0"
+              />
             )}
             <div className="absolute top-4 right-4 flex space-x-2">
               <Button

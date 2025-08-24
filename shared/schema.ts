@@ -40,6 +40,8 @@ export const items = pgTable("items", {
   name: text("name").notNull(),
   description: text("description").notNull(),
   vr_link: text("vr_link"),
+  street_view_lat: decimal("street_view_lat", { precision: 10, scale: 8 }),
+  street_view_lng: decimal("street_view_lng", { precision: 11, scale: 8 }),
   created_at: timestamp("created_at").notNull().default(sql`now()`),
 });
 
@@ -160,6 +162,9 @@ export const selectExhibitSchema = createSelectSchema(exhibits);
 export const insertItemSchema = createInsertSchema(items).omit({
   id: true,
   created_at: true,
+}).extend({
+  street_view_lat: z.coerce.number().optional(),
+  street_view_lng: z.coerce.number().optional(),
 });
 
 export const selectItemSchema = createSelectSchema(items);
@@ -180,6 +185,8 @@ export const selectExhibitImageSchema = createSelectSchema(exhibitImages);
 
 export const insertAnnouncementSchema = createInsertSchema(announcements).omit({
   id: true,
+}).extend({
+  published_at: z.coerce.date(),
 });
 
 export const selectAnnouncementSchema = createSelectSchema(announcements);

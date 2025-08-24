@@ -33,7 +33,7 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
   const queryClient = useQueryClient();
   const isEditing = !!exhibit;
 
-  const { data: museums } = useQuery({
+  const { data: museums = [] } = useQuery<Museum[]>({
     queryKey: ['/api/museums'],
     enabled: isOpen,
   });
@@ -46,6 +46,7 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
       category: exhibit?.category || '',
       museum_id: exhibit?.museum_id || '',
     },
+    mode: 'onChange',
   });
 
   const mutation = useMutation({
@@ -116,7 +117,25 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
   };
 
   const onSubmit = (data: FormData) => {
-    mutation.mutate(data);
+    // Validate required fields
+    if (!data.title.trim() || !data.description.trim() || !data.category || !data.museum_id) {
+      toast({
+        title: "Validation Error",
+        description: "Please fill in all required fields",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    // Clean the data
+    const cleanData = {
+      title: data.title.trim(),
+      description: data.description.trim(),
+      category: data.category,
+      museum_id: data.museum_id,
+    };
+    
+    mutation.mutate(cleanData);
   };
 
   const handleImageUploaded = (url: string) => {

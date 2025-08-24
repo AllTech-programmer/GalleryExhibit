@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useParallax } from '@/hooks/use-animations';
 import { Link } from 'wouter';
+import backgroundImg from '@assets/generated_images/Professional_museum_gallery_background_0fd82ee6.png';
 
 export default function HeroSection() {
   const parallaxRef = useParallax(0.5);
@@ -14,7 +15,7 @@ export default function HeroSection() {
         ref={parallaxRef}
         className="absolute inset-0 parallax-bg"
         style={{
-          backgroundImage: `url('/attached_assets/generated_images/Professional_museum_gallery_background_0fd82ee6.png')`
+          backgroundImage: `url(${backgroundImg})`
         }}
       />
       <div className="absolute inset-0 bg-black/40" />

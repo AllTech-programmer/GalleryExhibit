@@ -13,6 +13,7 @@ import ImageUpload from '@/components/ui/image-upload';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { insertAnnouncementSchema } from '@shared/schema';
+import { z } from 'zod';
 import type { AnnouncementWithImages } from '@shared/schema';
 
 type FormData = typeof insertAnnouncementSchema._type;

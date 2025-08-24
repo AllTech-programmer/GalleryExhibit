@@ -1,0 +1,37 @@
+My "Gallery Exhibit System" is critically bugged. The previous fixes were incomplete, and I still have recurring problems with forms, navigation, and core features. The VR and Google Maps integrations are also broken, and I need them to function exactly as a real-world application.
+
+Please perform a complete system audit and implement a final, comprehensive fix for all issues. You must use the specified APIs for the VR and Google Maps features.
+
+Specific Tasks to Perform:
+
+
+
+Fix All Forms and Validation Bugs:
+
+Exhibits: The "Create Exhibit" form is not working. Debug and fix the frontend form to ensure it properly sends data, including images, to the backend without any validation or authentication errors.
+
+Announcements: The announcement form is failing with an "Invalid date, received string" error. Correct the frontend form's logic to send the publication_date as a proper date object, not a string, to the backend.
+
+Implement Google Maps with Directions (using APIs):
+
+Objective: Create a functional map that shows museum locations and provides directions.
+
+Task:
+
+API Integration: Use the Google Maps JavaScript API to embed a map. For directions, use the Google Maps Directions API.
+
+Functionality: The map should display pins at the exact latitude and longitude of each museum from the database. It must include a feature where a user can input their starting point and get a visual representation of the driving, walking, or public transport route to the museum. This must also include the estimated travel time and distance, just like in Google Maps.
+
+Implement 360° VR Tours (using APIs):
+
+Objective: Create a working, interactive 360-degree tour.
+
+Task:
+
+API Integration: The "Virtual Tour" buttons must link to a VR viewer page that uses the Google Street View Image API.
+
+Functionality: When a user clicks the "View in VR" or "Start VR Tour" button, it should open a dedicated VR viewer component. This viewer must display a 360-degree panoramic image from a real Google Street View URL. Users should be able to rotate 360 degrees and move around within the panoramic view using on-screen controls. The backend must be configured to store these specific URLs.
+
+Final Verification and Test Run:
+
+After implementing all fixes, provide a new, detailed step-by-step test plan for me to follow. This plan must include steps to verify that every feature, including the creation of a new exhibit, the working announcement form, the Google Maps with directions, and the 360-degree VR viewer, is now fully operational.

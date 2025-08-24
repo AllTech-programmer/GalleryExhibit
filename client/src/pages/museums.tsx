@@ -5,7 +5,7 @@ import { MapPin, Building2, Eye } from 'lucide-react';
 import AnimatedCard, { AnimatedCardGrid } from '@/components/ui/animated-card';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import MuseumMap from '@/components/ui/museum-map';
+import GoogleMap from '@/components/ui/google-map';
 import { useScrollReveal } from '@/hooks/use-animations';
 import type { MuseumWithExhibits } from '@shared/schema';
 
@@ -45,9 +45,8 @@ export default function Museums() {
             transition={{ duration: 0.6 }}
           >
             {museums && museums.length > 0 ? (
-              <MuseumMap 
+              <GoogleMap 
                 museums={museums} 
-                onMuseumSelect={setSelectedMuseum}
               />
             ) : (
               <Card className="h-96">
@@ -106,6 +105,12 @@ export default function Museums() {
                             <Button 
                               size="sm"
                               className="bg-blue-500 text-white hover:bg-blue-600"
+                              onClick={() => {
+                                const lat = parseFloat(museum.latitude.toString());
+                                const lng = parseFloat(museum.longitude.toString());
+                                const streetViewUrl = `https://maps.google.com/?layer=c&cbll=${lat},${lng}&cbp=11,0,0,0,0`;
+                                window.open(streetViewUrl, '_blank');
+                              }}
                               data-testid={`button-virtual-tour-${index}`}
                             >
                               <Eye className="mr-2 h-4 w-4" />
