@@ -1,10 +1,11 @@
 import { 
-  users, museums, exhibits, items, itemImages, announcements, announcementImages, schedules,
+  users, museums, exhibits, items, itemImages, exhibitImages, announcements, announcementImages, schedules,
   type User, type InsertUser, type Museum, type InsertMuseum, 
   type Exhibit, type InsertExhibit, type Item, type InsertItem,
-  type ItemImage, type InsertItemImage, type Announcement, type InsertAnnouncement,
+  type ItemImage, type InsertItemImage, type ExhibitImage, type InsertExhibitImage,
+  type Announcement, type InsertAnnouncement,
   type AnnouncementImage, type InsertAnnouncementImage, type Schedule, type InsertSchedule,
-  type MuseumWithExhibits, type ExhibitWithItems, type AnnouncementWithImages
+  type MuseumWithExhibits, type ExhibitWithItems, type ExhibitWithImages, type AnnouncementWithImages
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -30,6 +31,11 @@ export interface IStorage {
   createExhibit(exhibit: InsertExhibit): Promise<Exhibit>;
   updateExhibit(id: string, exhibit: Partial<InsertExhibit>): Promise<Exhibit | undefined>;
   deleteExhibit(id: string): Promise<boolean>;
+
+  // Exhibit Image operations
+  getExhibitImages(exhibitId: string): Promise<ExhibitImage[]>;
+  createExhibitImage(image: InsertExhibitImage): Promise<ExhibitImage>;
+  deleteExhibitImage(id: string): Promise<boolean>;
 
   // Item operations
   getItems(exhibitId: string): Promise<Item[]>;
@@ -125,6 +131,7 @@ export class DatabaseStorage implements IStorage {
       where: eq(exhibits.id, id),
       with: {
         museum: true,
+        images: true,
         items: {
           with: {
             images: true,
@@ -185,6 +192,21 @@ export class DatabaseStorage implements IStorage {
 
   async deleteItemImage(id: string): Promise<boolean> {
     const result = await db.delete(itemImages).where(eq(itemImages.id, id));
+    return (result.rowCount || 0) > 0;
+  }
+
+  // Exhibit Image operations
+  async getExhibitImages(exhibitId: string): Promise<ExhibitImage[]> {
+    return await db.select().from(exhibitImages).where(eq(exhibitImages.exhibit_id, exhibitId));
+  }
+
+  async createExhibitImage(image: InsertExhibitImage): Promise<ExhibitImage> {
+    const [newImage] = await db.insert(exhibitImages).values(image).returning();
+    return newImage;
+  }
+
+  async deleteExhibitImage(id: string): Promise<boolean> {
+    const result = await db.delete(exhibitImages).where(eq(exhibitImages.id, id));
     return (result.rowCount || 0) > 0;
   }
 
