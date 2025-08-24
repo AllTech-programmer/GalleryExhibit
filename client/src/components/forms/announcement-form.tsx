@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { X, Megaphone, Loader2 } from 'lucide-react';
+import { X, Megaphone, Loader2, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -109,7 +109,12 @@ export default function AnnouncementForm({ announcement, isOpen, onClose, onSucc
   };
 
   const onSubmit = (data: FormData) => {
-    mutation.mutate(data);
+    // Ensure the date is properly formatted
+    const formattedData = {
+      ...data,
+      published_at: data.published_at ? new Date(data.published_at) : new Date(),
+    };
+    mutation.mutate(formattedData);
   };
 
   const handleImageUploaded = (url: string) => {
@@ -186,6 +191,30 @@ export default function AnnouncementForm({ announcement, isOpen, onClose, onSucc
                   {form.formState.errors.content && (
                     <p className="text-red-600 text-sm" data-testid="error-announcement-content">
                       {form.formState.errors.content.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="published_at">Publication Date *</Label>
+                  <div className="relative">
+                    <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                    <Input
+                      id="published_at"
+                      type="datetime-local"
+                      {...form.register('published_at')}
+                      defaultValue={
+                        announcement?.published_at 
+                          ? new Date(announcement.published_at).toISOString().slice(0, 16)
+                          : new Date().toISOString().slice(0, 16)
+                      }
+                      className="pl-10 transition-all duration-300 focus:ring-2 focus:ring-green-500"
+                      data-testid="input-announcement-date"
+                    />
+                  </div>
+                  {form.formState.errors.published_at && (
+                    <p className="text-red-600 text-sm" data-testid="error-announcement-date">
+                      {form.formState.errors.published_at.message}
                     </p>
                   )}
                 </div>

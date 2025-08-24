@@ -1,0 +1,41 @@
+My "Gallery Exhibit System" is still incomplete. I have found multiple issues with the Google Maps and VR integration, and key buttons on my site are not working. The current state is that:
+
+Buttons like "Start exploring" and "Plan your visit" don't navigate to a new page.
+
+The "Virtual tour" and "View in VR" buttons are not functional.
+
+The system is using example.com as a placeholder, showing that the VR feature is not properly implemented.
+
+Your task is to fix these problems and implement a professional-grade Google Maps and VR tour integration.
+
+Specific Instructions:
+
+Fix Frontend Navigation:
+
+Review the React Router setup. Ensure that the "Start exploring" and "Plan your visit" buttons correctly link to their respective pages (e.g., /explore and /plan-visit).
+
+Implement Google Maps with Directions:
+
+Google Maps API: Use the Google Maps JavaScript API to embed a fully interactive map on the "Plan your visit" page or the museum's detail page.
+
+Directions API: Integrate the Google Maps Directions API. The map should be able to show directions from a user's current location to a selected museum. This will require adding a form for the user to input their starting address.
+
+Location Pinning: Use the latitude and longitude from the database to plot the museums as pins on the map.
+
+Implement 360° VR Tours:
+
+Backend: Your backend database should be able to store a URL for a 360-degree tour. This should be a field on the items or exhibits table.
+
+Frontend: The "Virtual Tour" and "View in VR" buttons must be made functional. When a user clicks one of these buttons, it should open a dedicated VR viewer component.
+
+VR Viewer: Implement a VR viewer using a library like React VR or a simple embedded solution like the Google Street View Image API. This viewer should be able to:
+
+Take a URL from the database.
+
+Display a 360-degree panoramic image from that URL.
+
+Allow the user to navigate with rotation controls, similar to Google Street View.
+
+Crucially, replace the example.com placeholder with a real, functional URL to a 360° photo or a panoramic tour of a museum or location.
+
+After making these changes, provide a detailed step-by-step test plan to confirm that the navigation, mapping, and VR features are all working correctly.

@@ -37,13 +37,33 @@ export function VRViewer({ vrUrl, itemName, onClose }: VRViewerProps) {
       <Card className="overflow-hidden">
         <CardContent className="p-0">
           <div className="relative">
-            <iframe
-              src={vrUrl}
-              className="w-full h-64 border-0"
-              title={`VR experience for ${itemName}`}
-              allowFullScreen
-              data-testid="vr-iframe"
-            />
+            {vrUrl.includes('pannellum.org') || vrUrl.includes('360') || vrUrl.includes('pano') ? (
+              <iframe
+                src={vrUrl}
+                className="w-full h-64 border-0"
+                title={`VR experience for ${itemName}`}
+                allowFullScreen
+                data-testid="vr-iframe"
+              />
+            ) : (
+              <div className="w-full h-64 bg-gradient-to-br from-blue-100 to-purple-100 flex flex-col items-center justify-center p-8">
+                <div className="text-center">
+                  <Boxes className="mx-auto mb-4 h-12 w-12 text-blue-500" />
+                  <h3 className="text-lg font-semibold mb-2">360° Experience</h3>
+                  <p className="text-gray-600 mb-4 text-sm">Immersive virtual tour available</p>
+                  <a 
+                    href={vrUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
+                    data-testid="link-vr-external"
+                  >
+                    <ExternalLink className="mr-2 h-4 w-4" />
+                    Open VR Tour
+                  </a>
+                </div>
+              </div>
+            )}
             <div className="absolute top-4 right-4 flex space-x-2">
               <Button
                 size="sm"

@@ -1,0 +1,35 @@
+The previous attempts to fix my "Gallery Exhibit System" have been unsuccessful. The core problems of form submission failure, image upload bugs, and broken navigation persist. The system is not working as a cohesive whole.
+
+I need you to perform a complete system audit and implement a final, comprehensive fix for all these issues.
+
+Specific Tasks to Perform:
+
+Fix All Form Submission Bugs:
+
+Announcements: I am getting a 400: Invalid date, received string error when trying to create or update an announcement. This means the form is sending a date as a string, but the backend expects a date object. Fix this by explicitly converting the date input to a valid date format before sending it in the API request.
+
+Buttons not clicking: The "Update Announcement" button is unresponsive. Debug the frontend code to find out why the button's click handler or form submission is not firing. The fix must ensure all form-related buttons correctly trigger their intended actions.
+
+Fix All Navigation Bugs:
+
+Problem: Buttons like "Plan your visit" and "Start exploring" on the homepage are not taking me anywhere. This suggests a problem with the React Router setup.
+
+Task: Review the react-router-dom configuration. Ensure that all navigation links (<Link> or <a> tags) point to the correct paths and that the corresponding components are rendered at those paths.
+
+Confirm Image Upload Fix:
+
+Problem: Image uploads still don't work correctly. The image is not saved or displayed after a successful form submission.
+
+Task: Re-verify the image upload pipeline. The frontend must send FormData correctly. The backend must be configured to handle file uploads, save the image, and return the correct, permanent URL.
+
+4. Final Verification and Test Run:
+
+Task: After you have implemented all the fixes, provide a new step-by-step test plan for me to follow. This test plan must confirm that:
+
+All Forms Work: I can successfully create, update, and delete museums, exhibits, and announcements with all their fields, including dates and images.
+
+Navigation Works: All navigation buttons and links take me to the correct pages.
+
+All Content Displays: All content, including images and VR links, are displayed correctly on both the public and admin views.
+
+Final Output: End by providing a clear summary of all the bugs you found and how you fixed them, and then present the final test plan.

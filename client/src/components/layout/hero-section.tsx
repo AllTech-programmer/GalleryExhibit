@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useParallax } from '@/hooks/use-animations';
+import { Link } from 'wouter';
 
 export default function HeroSection() {
   const parallaxRef = useParallax(0.5);
@@ -13,7 +14,7 @@ export default function HeroSection() {
         ref={parallaxRef}
         className="absolute inset-0 parallax-bg"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1571115764595-644a1f56a55c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80')`
+          backgroundImage: `url('/attached_assets/generated_images/Professional_museum_gallery_background_0fd82ee6.png')`
         }}
       />
       <div className="absolute inset-0 bg-black/40" />
@@ -44,15 +45,28 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
+          className="flex gap-4 flex-wrap justify-center"
         >
-          <Button 
-            size="lg"
-            className="bg-museum-gold text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-yellow-600 transition-all duration-300 hover-lift"
-            data-testid="button-start-exploring"
-          >
-            Start Exploring
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
+          <Link href="/exhibits">
+            <Button 
+              size="lg"
+              className="bg-museum-gold text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-yellow-600 transition-all duration-300 hover-lift"
+              data-testid="button-start-exploring"
+            >
+              Start Exploring
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </Link>
+          <Link href="/museums">
+            <Button 
+              size="lg"
+              variant="outline"
+              className="border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-deep-charcoal transition-all duration-300"
+              data-testid="button-plan-visit"
+            >
+              Plan Your Visit
+            </Button>
+          </Link>
         </motion.div>
       </div>
       

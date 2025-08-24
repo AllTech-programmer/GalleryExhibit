@@ -4,6 +4,7 @@ import { Calendar, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import EventCalendar from '@/components/ui/event-calendar';
 import { useScrollReveal } from '@/hooks/use-animations';
+import { Link } from 'wouter';
 import type { Schedule } from '@shared/schema';
 
 export default function Events() {
@@ -64,13 +65,17 @@ export default function Events() {
         >
           <p className="text-gray-600 mb-4">Planning a visit? Check out our current exhibitions and plan your trip!</p>
           <div className="flex justify-center space-x-4">
-            <Button className="bg-blue-600 text-white hover:bg-blue-700" data-testid="button-view-exhibits">
-              <Calendar className="mr-2 h-4 w-4" />
-              View Current Exhibits
-            </Button>
-            <Button variant="outline" data-testid="button-plan-visit">
-              Plan Your Visit
-            </Button>
+            <Link href="/exhibits">
+              <Button className="bg-blue-600 text-white hover:bg-blue-700" data-testid="button-view-exhibits">
+                <Calendar className="mr-2 h-4 w-4" />
+                View Current Exhibits
+              </Button>
+            </Link>
+            <Link href="/museums">
+              <Button variant="outline" data-testid="button-plan-visit">
+                Plan Your Visit
+              </Button>
+            </Link>
           </div>
         </motion.div>
       </div>
