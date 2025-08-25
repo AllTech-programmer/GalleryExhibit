@@ -10,6 +10,7 @@ interface ArtworkInfoPanelProps {
   };
   exhibit: {
     title: string;
+    description: string;
     category: string;
     museum: {
       name: string;
@@ -83,9 +84,12 @@ export function ArtworkInfoPanel({ item, exhibit, className = '' }: ArtworkInfoP
           </div>
         </div>
 
-        {/* Additional Information */}
+        {/* Exhibition Description */}
         <div className="border-t pt-4">
-          <h4 className="font-semibold text-gray-800 mb-2">Visitor Information</h4>
+          <h4 className="font-semibold text-gray-800 mb-2">About This Exhibition</h4>
+          <p className="text-gray-600 leading-relaxed mb-4" data-testid="text-exhibit-description">
+            {exhibit.description}
+          </p>
           <div className="text-sm text-gray-600 space-y-1">
             <p>• Photography may be restricted for this artwork</p>
             <p>• Audio guide available for enhanced experience</p>

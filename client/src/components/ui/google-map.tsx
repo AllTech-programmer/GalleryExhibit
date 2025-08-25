@@ -236,12 +236,25 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
 
   const clearRoute = () => {
     if (directionsRenderer) {
+      // Clear the directions display
       directionsRenderer.setDirections({ routes: [] });
-      directionsRenderer.setMap(null);
-      directionsRenderer.setMap(map);
     }
+    // Clear route info and reset state
     setRouteInfo(null);
     setSelectedMuseum(null);
+    setUserLocation('');
+    
+    // Reset the map view to show all markers
+    if (map && museums.length > 0) {
+      const bounds = new window.google.maps.LatLngBounds();
+      museums.forEach(museum => {
+        bounds.extend(new window.google.maps.LatLng(
+          parseFloat(museum.latitude.toString()),
+          parseFloat(museum.longitude.toString())
+        ));
+      });
+      map.fitBounds(bounds);
+    }
   };
 
   return (
