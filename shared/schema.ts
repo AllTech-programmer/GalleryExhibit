@@ -39,9 +39,8 @@ export const items = pgTable("items", {
   exhibit_id: varchar("exhibit_id").notNull().references(() => exhibits.id, { onDelete: 'cascade' }),
   name: text("name").notNull(),
   description: text("description").notNull(),
-  vr_link: text("vr_link"),
-  street_view_lat: decimal("street_view_lat", { precision: 10, scale: 8 }),
-  street_view_lng: decimal("street_view_lng", { precision: 11, scale: 8 }),
+  artist: text("artist"),
+  audio_url: text("audio_url"),
   created_at: timestamp("created_at").notNull().default(sql`now()`),
 });
 

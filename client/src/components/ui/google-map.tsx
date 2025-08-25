@@ -160,14 +160,45 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
     setLoading(true);
     setRouteInfo(null);
 
-    directionsService.route({
-      origin: userLocation,
-      destination: destination,
-      travelMode: window.google.maps.TravelMode.DRIVING,
-      unitSystem: window.google.maps.UnitSystem.METRIC,
-      avoidHighways: false,
-      avoidTolls: false
-    }, (result: any, status: any) => {
+    // Try to get user's current location first
+    if (navigator.geolocation && userLocation.toLowerCase().includes('current location')) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const userCoords = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          };
+          
+          directionsService.route({
+            origin: userCoords,
+            destination: destination,
+            travelMode: window.google.maps.TravelMode.DRIVING,
+            unitSystem: window.google.maps.UnitSystem.IMPERIAL,
+            avoidHighways: false,
+            avoidTolls: false
+          }, handleDirectionsResult);
+        },
+        () => {
+          // Fallback to text-based origin
+          routeWithTextOrigin();
+        }
+      );
+    } else {
+      routeWithTextOrigin();
+    }
+
+    function routeWithTextOrigin() {
+      directionsService.route({
+        origin: userLocation,
+        destination: destination,
+        travelMode: window.google.maps.TravelMode.DRIVING,
+        unitSystem: window.google.maps.UnitSystem.IMPERIAL,
+        avoidHighways: false,
+        avoidTolls: false
+      }, handleDirectionsResult);
+    }
+
+    function handleDirectionsResult(result: any, status: any) {
       setLoading(false);
       
       if (status === 'OK' && result) {
@@ -182,9 +213,25 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
         }
       } else {
         console.error('Directions request failed:', status);
-        alert('Could not calculate route. Please check your starting location.');
+        let errorMessage = 'Could not calculate route. ';
+        
+        switch (status) {
+          case 'ZERO_RESULTS':
+            errorMessage += 'No route found between the locations.';
+            break;
+          case 'OVER_QUERY_LIMIT':
+            errorMessage += 'Too many requests. Please try again later.';
+            break;
+          case 'REQUEST_DENIED':
+            errorMessage += 'Request denied. Please check API permissions.';
+            break;
+          default:
+            errorMessage += 'Please check your starting location and try again.';
+        }
+        
+        alert(errorMessage);
       }
-    });
+    }
   };
 
   const clearRoute = () => {
@@ -207,35 +254,80 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Route Planning Controls */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <Input
-            placeholder="Enter your starting location..."
-            value={userLocation}
-            onChange={(e) => setUserLocation(e.target.value)}
-            className="flex-1"
-            data-testid="input-user-location"
-          />
-          <div className="flex gap-2">
-            <Button 
-              onClick={calculateRoute}
-              disabled={!selectedMuseum || !userLocation.trim() || loading}
-              className="bg-blue-600 hover:bg-blue-700"
-              data-testid="button-get-directions"
+        <div className="space-y-3">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex-1 relative">
+              <Input
+                placeholder="Enter your starting location..."
+                value={userLocation}
+                onChange={(e) => setUserLocation(e.target.value)}
+                className="pr-12"
+                data-testid="input-user-location"
+              />
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                className="absolute right-2 top-1/2 transform -translate-y-1/2 text-blue-600 hover:text-blue-700"
+                onClick={() => setUserLocation('Current Location')}
+                data-testid="button-use-current-location"
+              >
+                <MapPin className="h-4 w-4" />
+              </Button>
+            </div>
+            <div className="flex gap-2">
+              <Button 
+                onClick={calculateRoute}
+                disabled={!selectedMuseum || !userLocation.trim() || loading}
+                className="bg-blue-600 hover:bg-blue-700"
+                data-testid="button-get-directions"
+              >
+                {loading ? (
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                ) : (
+                  <Navigation className="h-4 w-4 mr-2" />
+                )}
+                Get Directions
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={clearRoute}
+                disabled={!routeInfo}
+                data-testid="button-clear-route"
+              >
+                Clear Route
+              </Button>
+            </div>
+          </div>
+          
+          {/* Quick Location Options */}
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setUserLocation('Current Location')}
+              data-testid="button-current-location"
             >
-              {loading ? (
-                <Loader2 className="h-4 w-4 animate-spin mr-2" />
-              ) : (
-                <Navigation className="h-4 w-4 mr-2" />
-              )}
-              Get Directions
+              📍 Use Current Location
             </Button>
-            <Button 
-              variant="outline" 
-              onClick={clearRoute}
-              disabled={!routeInfo}
-              data-testid="button-clear-route"
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setUserLocation('Times Square, New York')}
+              data-testid="button-times-square"
             >
-              Clear Route
+              Times Square
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setUserLocation('Central Park, New York')}
+              data-testid="button-central-park"
+            >
+              Central Park
             </Button>
           </div>
         </div>
