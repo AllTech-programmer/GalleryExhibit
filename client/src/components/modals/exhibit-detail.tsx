@@ -155,15 +155,7 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
                                 title={item.name}
                               />
                               
-                              {/* Audio Player */}
-                              {item.audio_url && (
-                                <div className="mt-6">
-                                  <AudioPlayer
-                                    audioUrl={item.audio_url}
-                                    title={`${item.name} Audio Guide`}
-                                  />
-                                </div>
-                              )}
+
                             </div>
 
                             {/* Artwork Information Panel */}

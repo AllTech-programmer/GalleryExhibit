@@ -27,6 +27,7 @@ export function AudioPlayer({ audioUrl, title, className = '' }: AudioPlayerProp
     const handleLoadedMetadata = () => {
       setDuration(audio.duration);
       setIsLoading(false);
+      setError(null);
     };
 
     const handleTimeUpdate = () => {
@@ -38,23 +39,38 @@ export function AudioPlayer({ audioUrl, title, className = '' }: AudioPlayerProp
       setCurrentTime(0);
     };
 
-    const handleError = () => {
-      setError('Failed to load audio file');
+    const handleError = (e: Event) => {
+      console.error('Audio loading error:', e);
+      console.error('Audio URL:', audioUrl);
+      setError(`Unable to load audio file. Please check if the URL is accessible: ${audioUrl}`);
       setIsLoading(false);
     };
+
+    const handleCanPlay = () => {
+      setIsLoading(false);
+      setError(null);
+    };
+
+    // Reset state when audioUrl changes
+    setIsLoading(true);
+    setError(null);
+    setIsPlaying(false);
+    setCurrentTime(0);
 
     audio.addEventListener('loadedmetadata', handleLoadedMetadata);
     audio.addEventListener('timeupdate', handleTimeUpdate);
     audio.addEventListener('ended', handleEnded);
     audio.addEventListener('error', handleError);
+    audio.addEventListener('canplay', handleCanPlay);
 
     return () => {
       audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
       audio.removeEventListener('timeupdate', handleTimeUpdate);
       audio.removeEventListener('ended', handleEnded);
       audio.removeEventListener('error', handleError);
+      audio.removeEventListener('canplay', handleCanPlay);
     };
-  }, []);
+  }, [audioUrl]);
 
   const togglePlayPause = () => {
     const audio = audioRef.current;
@@ -116,9 +132,16 @@ export function AudioPlayer({ audioUrl, title, className = '' }: AudioPlayerProp
 
   if (error) {
     return (
-      <div className={`bg-gray-100 p-4 rounded-lg ${className}`}>
-        <p className="text-red-500 text-sm" data-testid="text-audio-error">
+      <div className={`bg-red-50 border border-red-200 p-4 rounded-lg ${className}`}>
+        <div className="flex items-center space-x-2 mb-2">
+          <div className="w-4 h-4 bg-red-500 rounded-full flex-shrink-0"></div>
+          <h4 className="font-semibold text-red-800">Audio Guide Unavailable</h4>
+        </div>
+        <p className="text-red-600 text-sm" data-testid="text-audio-error">
           {error}
+        </p>
+        <p className="text-red-500 text-xs mt-2">
+          The audio guide for this exhibit is currently unavailable. Please contact museum staff if this issue persists.
         </p>
       </div>
     );

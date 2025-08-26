@@ -114,12 +114,7 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
           <div class="p-3 max-w-xs">
             <h3 class="font-semibold text-lg mb-2">${museum.name}</h3>
             <p class="text-gray-600 text-sm mb-3">${museum.description}</p>
-            <button 
-              class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700"
-              onclick="window.selectMuseumForDirections('${museum.id}')"
-            >
-              Get Directions
-            </button>
+
           </div>
         `
       });
@@ -266,100 +261,12 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Route Planning Controls */}
-        <div className="space-y-3">
-          <div className="flex flex-col sm:flex-row gap-3">
-            <div className="flex-1 relative">
-              <Input
-                placeholder="Enter your starting location..."
-                value={userLocation}
-                onChange={(e) => setUserLocation(e.target.value)}
-                className="pr-12"
-                data-testid="input-user-location"
-              />
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                className="absolute right-2 top-1/2 transform -translate-y-1/2 text-blue-600 hover:text-blue-700"
-                onClick={() => setUserLocation('Current Location')}
-                data-testid="button-use-current-location"
-              >
-                <MapPin className="h-4 w-4" />
-              </Button>
-            </div>
-            <div className="flex gap-2">
-              <Button 
-                onClick={calculateRoute}
-                disabled={!selectedMuseum || !userLocation.trim() || loading}
-                className="bg-blue-600 hover:bg-blue-700"
-                data-testid="button-get-directions"
-              >
-                {loading ? (
-                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                ) : (
-                  <Navigation className="h-4 w-4 mr-2" />
-                )}
-                Get Directions
-              </Button>
-              <Button 
-                variant="outline" 
-                onClick={clearRoute}
-                disabled={!routeInfo}
-                data-testid="button-clear-route"
-              >
-                Clear Route
-              </Button>
-            </div>
-          </div>
-          
-          {/* Quick Location Options */}
-          <div className="flex flex-wrap gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setUserLocation('Current Location')}
-              data-testid="button-current-location"
-            >
-              📍 Use Current Location
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setUserLocation('Times Square, New York')}
-              data-testid="button-times-square"
-            >
-              Times Square
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setUserLocation('Central Park, New York')}
-              data-testid="button-central-park"
-            >
-              Central Park
-            </Button>
-          </div>
-        </div>
-
-        {/* Selected Museum Info */}
-        {selectedMuseum && (
+        {/* Museum Location Info */}
+        {museums.length > 0 && (
           <div className="bg-blue-50 p-3 rounded-lg">
-            <p className="font-medium">Selected Destination:</p>
-            <p className="text-blue-700">{selectedMuseum.name}</p>
-          </div>
-        )}
-
-        {/* Route Information */}
-        {routeInfo && (
-          <div className="bg-green-50 p-3 rounded-lg flex justify-between items-center">
-            <div>
-              <p className="font-medium text-green-800">Route Information:</p>
-              <p className="text-green-700">Distance: {routeInfo.distance} • Duration: {routeInfo.duration}</p>
-            </div>
+            <p className="font-medium text-blue-800">Museum Location:</p>
+            <p className="text-blue-700">{museums[0].name}</p>
+            <p className="text-blue-600 text-sm">{museums[0].description}</p>
           </div>
         )}
 
