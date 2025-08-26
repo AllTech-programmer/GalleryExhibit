@@ -156,6 +156,7 @@ export const selectMuseumSchema = createSelectSchema(museums);
 export const insertExhibitSchema = createInsertSchema(exhibits).omit({
   id: true,
   created_at: true,
+  audio_guide_url: true,
 });
 
 export const selectExhibitSchema = createSelectSchema(exhibits);

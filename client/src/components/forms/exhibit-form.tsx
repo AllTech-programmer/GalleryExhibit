@@ -44,7 +44,7 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
       title: exhibit?.title || '',
       description: exhibit?.description || '',
       long_description: exhibit?.long_description || '',
-      audio_guide_url: exhibit?.audio_guide_url || '',
+
       category: exhibit?.category || '',
       museum_id: exhibit?.museum_id || '',
     },
@@ -287,21 +287,7 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
                   )}
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="audio_guide_url">Audio Guide URL</Label>
-                  <Input
-                    id="audio_guide_url"
-                    {...form.register('audio_guide_url')}
-                    placeholder="https://example.com/audio-guide.mp3"
-                    className="transition-all duration-300 focus:ring-2 focus:ring-blue-500"
-                    data-testid="input-exhibit-audio-url"
-                  />
-                  {form.formState.errors.audio_guide_url && (
-                    <p className="text-red-600 text-sm" data-testid="error-exhibit-audio-url">
-                      {form.formState.errors.audio_guide_url.message}
-                    </p>
-                  )}
-                </div>
+
 
                 {/* Image Upload Section */}
                 <div className="space-y-4">
