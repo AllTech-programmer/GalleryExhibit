@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { LoadingSpinner } from '@/components/ui/loading-overlay';
 import { ImageGallery } from '@/components/ui/image-gallery';
-import { AudioPlayer } from '@/components/ui/audio-player';
+
 import { ArtworkInfoPanel } from '@/components/ui/artwork-info-panel';
 import GoogleMap from '@/components/ui/google-map';
 import type { ExhibitWithItems } from '@shared/schema';
@@ -99,26 +99,13 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
               </div>
 
               <div className="p-8">
-                {/* Audio Player */}
-                {exhibit.audio_guide_url && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    className="mb-8"
-                  >
-                    <AudioPlayer
-                      audioUrl={exhibit.audio_guide_url}
-                      title={`${exhibit.title} Audio Guide`}
-                    />
-                  </motion.div>
-                )}
+
 
                 {/* Information Panel */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
+                  transition={{ delay: 0.1, duration: 0.6 }}
                   className="mb-8"
                 >
                   <ArtworkInfoPanel
@@ -135,7 +122,7 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
+                  transition={{ delay: 0.2, duration: 0.6 }}
                   className="mb-8"
                 >
                   {exhibit.items && exhibit.items.length > 0 ? (
@@ -143,46 +130,48 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
                       {exhibit.items.map((item: any, index: number) => (
                         <div key={item.id} className="border-b pb-12 last:border-b-0">
                           <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.3 + index * 0.2 }}
-                            className="grid lg:grid-cols-2 gap-8"
+                            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            transition={{ delay: 0.3 + index * 0.2, duration: 0.8, ease: "easeOut" }}
+                            className={`gap-8 ${item.images && item.images.length > 0 ? 'grid lg:grid-cols-2' : 'flex justify-center'}`}
                           >
                             {/* Image Gallery */}
-                            <div>
-                              <ImageGallery
-                                images={item.images || []}
-                                title={item.name}
-                              />
-                              
-
-                            </div>
+                            {item.images && item.images.length > 0 && (
+                              <motion.div
+                                initial={{ opacity: 0, scale: 0.95 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ delay: 0.4 + index * 0.2, duration: 0.6 }}
+                              >
+                                <ImageGallery
+                                  images={item.images}
+                                  title={item.name}
+                                />
+                              </motion.div>
+                            )}
 
                             {/* Artwork Information Panel */}
-                            <div>
+                            <motion.div
+                              initial={{ opacity: 0, x: 30 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: 0.5 + index * 0.2, duration: 0.7 }}
+                            >
                               <ArtworkInfoPanel
                                 item={item}
                                 exhibit={exhibit}
                               />
-                            </div>
+                            </motion.div>
                           </motion.div>
                         </div>
                       ))}
                     </div>
-                  ) : (
-                    <div className="text-center py-12 text-gray-500" data-testid="text-no-items">
-                      <Palette className="mx-auto h-16 w-16 text-gray-300 mb-4" />
-                      <h3 className="text-xl font-semibold mb-2">No Items Available</h3>
-                      <p>This exhibition is currently being prepared. Please check back soon for artwork details.</p>
-                    </div>
-                  )}
+                  ) : null}
                 </motion.div>
 
                 {/* Google Maps Directions */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
+                  transition={{ delay: 0.4, duration: 0.6 }}
                   className="mb-8"
                 >
                   <div className="flex items-center space-x-2 mb-4">
@@ -200,7 +189,7 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 }}
+                  transition={{ delay: 0.5, duration: 0.7 }}
                   className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-6"
                 >
                   <div className="text-center">

@@ -257,18 +257,10 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <MapPin className="h-5 w-5" />
-          Museum Locations & Directions
+          use here to access location
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Museum Location Info */}
-        {museums.length > 0 && (
-          <div className="bg-blue-50 p-3 rounded-lg">
-            <p className="font-medium text-blue-800">Museum Location:</p>
-            <p className="text-blue-700">{museums[0].name}</p>
-            <p className="text-blue-600 text-sm">{museums[0].description}</p>
-          </div>
-        )}
 
         {/* Map Container */}
         <div className="relative">
