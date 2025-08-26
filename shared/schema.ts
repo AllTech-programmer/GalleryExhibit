@@ -29,6 +29,8 @@ export const exhibits = pgTable("exhibits", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   title: text("title").notNull(),
   description: text("description").notNull(),
+  long_description: text("long_description"),
+  audio_guide_url: text("audio_guide_url"),
   category: text("category").notNull(),
   museum_id: varchar("museum_id").notNull().references(() => museums.id, { onDelete: 'cascade' }),
   created_at: timestamp("created_at").notNull().default(sql`now()`),
@@ -232,6 +234,7 @@ export type MuseumWithExhibits = Museum & {
 export type ExhibitWithItems = Exhibit & {
   museum: Museum;
   items: (Item & { images: ItemImage[] })[];
+  images: ExhibitImage[];
 };
 
 export type ExhibitWithImages = Exhibit & {

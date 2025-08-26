@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
-import { X, Building2, Palette } from 'lucide-react';
+import { X, Building2, Palette, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -8,6 +8,7 @@ import { LoadingSpinner } from '@/components/ui/loading-overlay';
 import { ImageGallery } from '@/components/ui/image-gallery';
 import { AudioPlayer } from '@/components/ui/audio-player';
 import { ArtworkInfoPanel } from '@/components/ui/artwork-info-panel';
+import GoogleMap from '@/components/ui/google-map';
 import type { ExhibitWithItems } from '@shared/schema';
 
 interface ExhibitDetailModalProps {
@@ -57,33 +58,40 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
             </div>
           ) : exhibit ? (
             <>
-              {/* Header */}
+              {/* Header with Image Gallery */}
               <div className="relative">
-                {/* Hero image placeholder */}
-                <div className="w-full h-64 bg-gradient-to-br from-museum-gold/30 to-blue-500/30 flex items-center justify-center">
-                  <Palette className="text-gray-400 text-8xl" />
-                </div>
+                {exhibit.images && exhibit.images.length > 0 ? (
+                  <ImageGallery
+                    images={exhibit.images.map(img => ({ id: img.id, url: img.url }))}
+                    title={exhibit.title}
+                    className="h-64"
+                  />
+                ) : (
+                  <div className="w-full h-64 bg-gradient-to-br from-museum-gold/30 to-blue-500/30 flex items-center justify-center">
+                    <Palette className="text-gray-400 text-8xl" />
+                  </div>
+                )}
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={onClose}
-                  className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-white"
+                  className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-gray-700 hover:bg-white z-10"
                   data-testid="button-close-modal"
                 >
                   <X className="h-5 w-5" />
                 </Button>
-                <div className="absolute bottom-4 left-6">
+                <div className="absolute bottom-4 left-6 z-10">
                   <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-3xl font-bold text-white mb-2"
+                    className="text-3xl font-bold text-white mb-2 bg-black/50 px-3 py-1 rounded-lg"
                     data-testid="text-exhibit-title"
                   >
                     {exhibit.title}
                   </motion.h2>
                   <div className="flex items-center space-x-2">
                     <Building2 className="text-white/90 h-4 w-4" />
-                    <p className="text-white/90" data-testid="text-exhibit-museum">
+                    <p className="text-white/90 bg-black/50 px-2 py-1 rounded" data-testid="text-exhibit-museum">
                       {exhibit.museum.name}
                     </p>
                   </div>
@@ -91,21 +99,36 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
               </div>
 
               <div className="p-8">
-                {/* Description */}
+                {/* Audio Player */}
+                {exhibit.audio_guide_url && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 }}
+                    className="mb-8"
+                  >
+                    <AudioPlayer
+                      audioUrl={exhibit.audio_guide_url}
+                      title={`${exhibit.title} Audio Guide`}
+                    />
+                  </motion.div>
+                )}
+
+                {/* Information Panel */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 }}
+                  transition={{ delay: 0.2 }}
                   className="mb-8"
                 >
-                  <div className="flex items-center space-x-2 mb-4">
-                    <Badge variant="secondary" data-testid="text-exhibit-category">
-                      {exhibit.category}
-                    </Badge>
-                  </div>
-                  <p className="text-gray-600 text-lg leading-relaxed" data-testid="text-exhibit-description">
-                    {exhibit.description}
-                  </p>
+                  <ArtworkInfoPanel
+                    item={{
+                      name: exhibit.title,
+                      description: exhibit.long_description || exhibit.description,
+                      artist: 'Exhibition'
+                    }}
+                    exhibit={exhibit}
+                  />
                 </motion.div>
 
                 {/* Exhibition Items */}
@@ -161,6 +184,24 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
                       <p>This exhibition is currently being prepared. Please check back soon for artwork details.</p>
                     </div>
                   )}
+                </motion.div>
+
+                {/* Google Maps Directions */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="mb-8"
+                >
+                  <div className="flex items-center space-x-2 mb-4">
+                    <MapPin className="text-blue-600 h-5 w-5" />
+                    <h3 className="text-xl font-semibold text-gray-800">
+                      Visit Location
+                    </h3>
+                  </div>
+                  <GoogleMap
+                    museums={[exhibit.museum]}
+                  />
                 </motion.div>
 
                 {/* Visit Information */}

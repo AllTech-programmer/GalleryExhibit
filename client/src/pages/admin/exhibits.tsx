@@ -12,7 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { useScrollReveal } from '@/hooks/use-animations';
 import { AdminNav } from '@/components/layout/admin-nav';
-import type { ExhibitWithImages, Museum } from '@shared/schema';
+import type { ExhibitWithImages, Museum, Exhibit } from '@shared/schema';
 
 export default function AdminExhibits() {
   const [selectedExhibit, setSelectedExhibit] = useState<ExhibitWithImages | null>(null);
@@ -22,12 +22,12 @@ export default function AdminExhibits() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: exhibits, isLoading } = useQuery({
+  const { data: exhibits, isLoading } = useQuery<ExhibitWithImages[]>({
     queryKey: ['/api/exhibits'],
     enabled: isAuthenticated,
   });
 
-  const { data: museums } = useQuery({
+  const { data: museums } = useQuery<Museum[]>({
     queryKey: ['/api/museums'],
     enabled: isAuthenticated,
   });
@@ -57,12 +57,12 @@ export default function AdminExhibits() {
     return museum?.name || 'Unknown Museum';
   };
 
-  const handleEdit = (exhibit: Exhibit) => {
+  const handleEdit = (exhibit: ExhibitWithImages) => {
     setSelectedExhibit(exhibit);
     setShowForm(true);
   };
 
-  const handleDelete = (exhibit: Exhibit) => {
+  const handleDelete = (exhibit: ExhibitWithImages) => {
     if (window.confirm(`Are you sure you want to delete "${exhibit.title}"? This action cannot be undone.`)) {
       deleteExhibitMutation.mutate(exhibit.id);
     }

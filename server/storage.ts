@@ -140,6 +140,7 @@ export class DatabaseStorage implements IStorage {
             images: true,
           },
         },
+        images: true,
       },
     });
   }

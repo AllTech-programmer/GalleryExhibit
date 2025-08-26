@@ -43,6 +43,8 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
     defaultValues: {
       title: exhibit?.title || '',
       description: exhibit?.description || '',
+      long_description: exhibit?.long_description || '',
+      audio_guide_url: exhibit?.audio_guide_url || '',
       category: exhibit?.category || '',
       museum_id: exhibit?.museum_id || '',
     },
@@ -131,6 +133,8 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
     const cleanData = {
       title: data.title.trim(),
       description: data.description.trim(),
+      long_description: data.long_description?.trim() || null,
+      audio_guide_url: data.audio_guide_url?.trim() || null,
       category: data.category,
       museum_id: data.museum_id,
     };
@@ -250,18 +254,51 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="description">Description *</Label>
+                  <Label htmlFor="description">Short Description *</Label>
                   <Textarea
                     id="description"
                     {...form.register('description')}
-                    rows={4}
-                    placeholder="Explore artifacts and artworks that tell the story of..."
+                    rows={3}
+                    placeholder="Brief overview of the exhibit..."
                     className="transition-all duration-300 focus:ring-2 focus:ring-blue-500"
                     data-testid="textarea-exhibit-description"
                   />
                   {form.formState.errors.description && (
                     <p className="text-red-600 text-sm" data-testid="error-exhibit-description">
                       {form.formState.errors.description.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="long_description">Detailed Description</Label>
+                  <Textarea
+                    id="long_description"
+                    {...form.register('long_description')}
+                    rows={6}
+                    placeholder="Detailed information about the exhibit, its history, significance..."
+                    className="transition-all duration-300 focus:ring-2 focus:ring-blue-500"
+                    data-testid="textarea-exhibit-long-description"
+                  />
+                  {form.formState.errors.long_description && (
+                    <p className="text-red-600 text-sm" data-testid="error-exhibit-long-description">
+                      {form.formState.errors.long_description.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="audio_guide_url">Audio Guide URL</Label>
+                  <Input
+                    id="audio_guide_url"
+                    {...form.register('audio_guide_url')}
+                    placeholder="https://example.com/audio-guide.mp3"
+                    className="transition-all duration-300 focus:ring-2 focus:ring-blue-500"
+                    data-testid="input-exhibit-audio-url"
+                  />
+                  {form.formState.errors.audio_guide_url && (
+                    <p className="text-red-600 text-sm" data-testid="error-exhibit-audio-url">
+                      {form.formState.errors.audio_guide_url.message}
                     </p>
                   )}
                 </div>
