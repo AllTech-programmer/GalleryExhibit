@@ -200,7 +200,6 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
                     </p>
                     <div className="text-sm text-gray-600 space-y-1">
                       <p>• High-resolution artwork viewing available</p>
-                      <p>• Audio guides enhance your experience</p>
                       <p>• Expert docent tours available daily</p>
                     </div>
                   </div>

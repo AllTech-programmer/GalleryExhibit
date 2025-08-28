@@ -95,11 +95,7 @@ export function ArtworkInfoPanel({ item, exhibit, className = '' }: ArtworkInfoP
           <p className="text-gray-600 leading-relaxed mb-4" data-testid="text-exhibit-description">
             {exhibit.description}
           </p>
-          <div className="text-sm text-gray-600 space-y-1">
-            <p>• Photography may be restricted for this artwork</p>
-            <p>• Audio guide available for enhanced experience</p>
-            <p>• Please maintain appropriate viewing distance</p>
-          </div>
+
         </div>
       </CardContent>
     </Card>

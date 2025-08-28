@@ -279,12 +279,6 @@ export default function GoogleMap({ museums, className = '' }: GoogleMapProps) {
           )}
         </div>
 
-        {/* Instructions */}
-        <div className="text-sm text-gray-600 space-y-1">
-          <p>• Click on any museum marker to view details and select it for directions</p>
-          <p>• Enter your starting location and click "Get Directions" to see the route</p>
-          <p>• The route will show distance, estimated travel time, and turn-by-turn directions</p>
-        </div>
       </CardContent>
     </Card>
   );
