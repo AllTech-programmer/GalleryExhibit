@@ -69,7 +69,7 @@ export default function Exhibits() {
                         {exhibit.title}
                       </h3>
                       <p className="text-gray-200 text-sm" data-testid={`text-exhibit-category-${index}`}>
-                        {exhibit.category}
+                        {exhibit.category?.name || 'Uncategorized'}
                       </p>
                     </div>
                     <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">

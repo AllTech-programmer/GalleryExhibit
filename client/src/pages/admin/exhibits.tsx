@@ -164,7 +164,7 @@ export default function AdminExhibits() {
                         {exhibit.title}
                       </h3>
                       <Badge variant="secondary" data-testid={`text-exhibit-category-${index}`}>
-                        {exhibit.category}
+                        {exhibit.category?.name || 'Uncategorized'}
                       </Badge>
                     </div>
                     <p className="text-gray-600 text-sm mb-4 line-clamp-3" data-testid={`text-exhibit-description-${index}`}>

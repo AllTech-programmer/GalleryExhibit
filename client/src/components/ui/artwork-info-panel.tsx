@@ -73,7 +73,7 @@ export function ArtworkInfoPanel({ item, exhibit, className = '' }: ArtworkInfoP
               <div className="flex items-center gap-2">
                 <Tag className="h-3 w-3 text-gray-400" />
                 <Badge variant="secondary" data-testid="text-exhibit-category">
-                  {exhibit.category}
+                  {exhibit.category?.name || 'Uncategorized'}
                 </Badge>
               </div>
               

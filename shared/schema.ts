@@ -256,12 +256,14 @@ export type MuseumWithExhibits = Museum & {
 
 export type ExhibitWithItems = Exhibit & {
   museum: Museum;
+  category?: Category;
   items: (Item & { images: ItemImage[] })[];
   images: ExhibitImage[];
 };
 
 export type ExhibitWithImages = Exhibit & {
   images: ExhibitImage[];
+  category?: Category;
 };
 
 export type AnnouncementWithImages = Announcement & {
