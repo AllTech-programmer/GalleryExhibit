@@ -200,10 +200,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Admin/Staff routes - Exhibits
   app.post('/api/exhibits', authenticateToken, requireStaff, async (req, res) => {
     try {
+      console.log('POST /api/exhibits - Request body:', req.body);
       const exhibitData = insertExhibitSchema.parse(req.body);
+      console.log('POST /api/exhibits - Parsed data:', exhibitData);
       const exhibit = await storage.createExhibit(exhibitData);
+      console.log('POST /api/exhibits - Created exhibit:', exhibit);
       res.status(201).json(exhibit);
     } catch (error: any) {
+      console.error('POST /api/exhibits - Error:', error);
       res.status(400).json({ message: error.message });
     }
   });
