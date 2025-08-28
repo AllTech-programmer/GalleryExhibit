@@ -84,7 +84,7 @@ export function ImageGallery({ images, title, className = '' }: ImageGalleryProp
               >
                 <img
                   src={image.url}
-                  alt={`${title} ${index + 1}`}
+                  alt={title}
                   className="w-full h-full object-cover rounded-lg hover:shadow-lg transition-all duration-300"
                 />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg flex items-center justify-center">
@@ -175,7 +175,7 @@ export function ImageGallery({ images, title, className = '' }: ImageGalleryProp
               <div className="overflow-hidden rounded-lg bg-white">
                 <img
                   src={images[selectedImage].url}
-                  alt={`${title} ${selectedImage + 1}`}
+                  alt={title}
                   className="max-w-none transition-transform duration-200"
                   style={{
                     transform: `scale(${zoom})`,

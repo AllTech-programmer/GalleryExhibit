@@ -11,7 +11,12 @@ interface ArtworkInfoPanelProps {
   exhibit: {
     title: string;
     description: string;
-    category: string;
+    category?: {
+      id: string;
+      name: string;
+      description?: string | null;
+      created_at: Date;
+    };
     museum: {
       name: string;
     };

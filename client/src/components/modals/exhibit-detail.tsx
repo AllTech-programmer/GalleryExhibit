@@ -68,7 +68,7 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
                   />
                 ) : (
                   <div className="w-full h-64 bg-gradient-to-br from-museum-gold/30 to-blue-500/30 flex items-center justify-center">
-                    <Palette className="text-gray-400 text-8xl" />
+                    <p className="text-gray-500 text-lg font-medium">No images available</p>
                   </div>
                 )}
                 <Button
@@ -99,8 +99,6 @@ export default function ExhibitDetailModal({ exhibitId, isOpen, onClose }: Exhib
               </div>
 
               <div className="p-8">
-
-
                 {/* Information Panel */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
