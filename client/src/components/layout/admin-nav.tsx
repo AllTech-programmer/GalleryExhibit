@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'wouter';
 import { motion } from 'framer-motion';
-import { Building2, Palette, Megaphone, LayoutDashboard } from 'lucide-react';
+import { Building2, Palette, Megaphone, LayoutDashboard, Tag } from 'lucide-react';
 
 const navItems = [
   {
@@ -17,6 +17,11 @@ const navItems = [
     href: '/admin/exhibits',
     label: 'Exhibits',
     icon: Palette,
+  },
+  {
+    href: '/admin/categories',
+    label: 'Categories',
+    icon: Tag,
   },
   {
     href: '/admin/announcements',

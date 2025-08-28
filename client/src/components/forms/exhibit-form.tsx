@@ -14,7 +14,7 @@ import ImageUpload from '@/components/ui/image-upload';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { insertExhibitSchema } from '@shared/schema';
-import type { Exhibit, Museum, ExhibitWithImages } from '@shared/schema';
+import type { Exhibit, Museum, ExhibitWithImages, Category } from '@shared/schema';
 
 type FormData = typeof insertExhibitSchema._type;
 
@@ -38,14 +38,18 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
     enabled: isOpen,
   });
 
+  const { data: categories = [] } = useQuery<Category[]>({
+    queryKey: ['/api/categories'],
+    enabled: isOpen,
+  });
+
   const form = useForm<FormData>({
     resolver: zodResolver(insertExhibitSchema),
     defaultValues: {
       title: exhibit?.title || '',
       description: exhibit?.description || '',
       long_description: exhibit?.long_description || '',
-
-      category: exhibit?.category || '',
+      category_id: exhibit?.category_id || '',
       museum_id: exhibit?.museum_id || '',
     },
     mode: 'onChange',
@@ -120,7 +124,7 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
 
   const onSubmit = (data: FormData) => {
     // Validate required fields
-    if (!data.title.trim() || !data.description.trim() || !data.category || !data.museum_id) {
+    if (!data.title.trim() || !data.description.trim() || !data.category_id || !data.museum_id) {
       toast({
         title: "Validation Error",
         description: "Please fill in all required fields",
@@ -129,17 +133,7 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
       return;
     }
     
-    // Clean the data
-    const cleanData = {
-      title: data.title.trim(),
-      description: data.description.trim(),
-      long_description: data.long_description?.trim() || null,
-      audio_guide_url: data.audio_guide_url?.trim() || null,
-      category: data.category,
-      museum_id: data.museum_id,
-    };
-    
-    mutation.mutate(cleanData);
+    mutation.mutate(data);
   };
 
   const handleImageUploaded = (url: string) => {
@@ -230,25 +224,25 @@ export default function ExhibitForm({ exhibit, isOpen, onClose, onSuccess }: Exh
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="category">Category</Label>
+                  <Label htmlFor="category_id">Category *</Label>
                   <Select 
-                    value={form.watch('category')} 
-                    onValueChange={(value) => form.setValue('category', value)}
+                    value={form.watch('category_id')} 
+                    onValueChange={(value) => form.setValue('category_id', value)}
                   >
                     <SelectTrigger data-testid="select-exhibit-category">
                       <SelectValue placeholder="Select Category" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Archaeology">Archaeology</SelectItem>
-                      <SelectItem value="Contemporary Art">Contemporary Art</SelectItem>
-                      <SelectItem value="Classical Art">Classical Art</SelectItem>
-                      <SelectItem value="Natural History">Natural History</SelectItem>
-                      <SelectItem value="Science & Technology">Science & Technology</SelectItem>
+                      {categories.map((category) => (
+                        <SelectItem key={category.id} value={category.id}>
+                          {category.name}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
-                  {form.formState.errors.category && (
+                  {form.formState.errors.category_id && (
                     <p className="text-red-600 text-sm" data-testid="error-exhibit-category">
-                      {form.formState.errors.category.message}
+                      {form.formState.errors.category_id.message}
                     </p>
                   )}
                 </div>

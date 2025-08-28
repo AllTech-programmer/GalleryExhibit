@@ -25,13 +25,19 @@ export const museums = pgTable("museums", {
   created_at: timestamp("created_at").notNull().default(sql`now()`),
 });
 
+export const categories = pgTable("categories", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull().unique(),
+  description: text("description"),
+  created_at: timestamp("created_at").notNull().default(sql`now()`),
+});
+
 export const exhibits = pgTable("exhibits", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   title: text("title").notNull(),
   description: text("description").notNull(),
   long_description: text("long_description"),
-  audio_guide_url: text("audio_guide_url"),
-  category: text("category").notNull(),
+  category_id: varchar("category_id").notNull().references(() => categories.id, { onDelete: 'cascade' }),
   museum_id: varchar("museum_id").notNull().references(() => museums.id, { onDelete: 'cascade' }),
   created_at: timestamp("created_at").notNull().default(sql`now()`),
 });
@@ -94,10 +100,18 @@ export const museumsRelations = relations(museums, ({ many }) => ({
   exhibits: many(exhibits),
 }));
 
+export const categoriesRelations = relations(categories, ({ many }) => ({
+  exhibits: many(exhibits),
+}));
+
 export const exhibitsRelations = relations(exhibits, ({ one, many }) => ({
   museum: one(museums, {
     fields: [exhibits.museum_id],
     references: [museums.id],
+  }),
+  category: one(categories, {
+    fields: [exhibits.category_id],
+    references: [categories.id],
   }),
   items: many(items),
   images: many(exhibitImages),
@@ -153,10 +167,16 @@ export const insertMuseumSchema = createInsertSchema(museums).omit({
 
 export const selectMuseumSchema = createSelectSchema(museums);
 
+export const insertCategorySchema = createInsertSchema(categories).omit({
+  id: true,
+  created_at: true,
+});
+
+export const selectCategorySchema = createSelectSchema(categories);
+
 export const insertExhibitSchema = createInsertSchema(exhibits).omit({
   id: true,
   created_at: true,
-  audio_guide_url: true,
 });
 
 export const selectExhibitSchema = createSelectSchema(exhibits);
@@ -212,6 +232,8 @@ export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertMuseum = z.infer<typeof insertMuseumSchema>;
 export type Museum = typeof museums.$inferSelect;
+export type InsertCategory = z.infer<typeof insertCategorySchema>;
+export type Category = typeof categories.$inferSelect;
 export type InsertExhibit = z.infer<typeof insertExhibitSchema>;
 export type Exhibit = typeof exhibits.$inferSelect;
 export type InsertItem = z.infer<typeof insertItemSchema>;

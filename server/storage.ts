@@ -1,10 +1,10 @@
 import { 
-  users, museums, exhibits, items, itemImages, exhibitImages, announcements, announcementImages, schedules,
+  users, museums, exhibits, items, itemImages, exhibitImages, announcements, announcementImages, schedules, categories,
   type User, type InsertUser, type Museum, type InsertMuseum, 
   type Exhibit, type InsertExhibit, type ExhibitImage, type InsertExhibitImage, type ExhibitWithImages,
   type Item, type InsertItem, type ItemImage, type InsertItemImage, 
   type Announcement, type InsertAnnouncement, type AnnouncementImage, type InsertAnnouncementImage, 
-  type Schedule, type InsertSchedule,
+  type Schedule, type InsertSchedule, type Category, type InsertCategory,
   type MuseumWithExhibits, type ExhibitWithItems, type AnnouncementWithImages
 } from "@shared/schema";
 import { db } from "./db";
@@ -63,6 +63,13 @@ export interface IStorage {
   createSchedule(schedule: InsertSchedule): Promise<Schedule>;
   updateSchedule(id: string, schedule: Partial<InsertSchedule>): Promise<Schedule | undefined>;
   deleteSchedule(id: string): Promise<boolean>;
+
+  // Category operations
+  getCategories(): Promise<Category[]>;
+  getCategory(id: string): Promise<Category | undefined>;
+  createCategory(category: InsertCategory): Promise<Category>;
+  updateCategory(id: string, category: Partial<InsertCategory>): Promise<Category | undefined>;
+  deleteCategory(id: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -125,6 +132,7 @@ export class DatabaseStorage implements IStorage {
     return await db.query.exhibits.findMany({
       with: {
         images: true,
+        category: true,
       },
       orderBy: desc(exhibits.created_at),
     });
@@ -135,6 +143,7 @@ export class DatabaseStorage implements IStorage {
       where: eq(exhibits.id, id),
       with: {
         museum: true,
+        category: true,
         items: {
           with: {
             images: true,
@@ -272,6 +281,31 @@ export class DatabaseStorage implements IStorage {
 
   async deleteSchedule(id: string): Promise<boolean> {
     const result = await db.delete(schedules).where(eq(schedules.id, id));
+    return (result.rowCount || 0) > 0;
+  }
+
+  // Category operations
+  async getCategories(): Promise<Category[]> {
+    return await db.select().from(categories).orderBy(categories.name);
+  }
+
+  async getCategory(id: string): Promise<Category | undefined> {
+    const [category] = await db.select().from(categories).where(eq(categories.id, id));
+    return category || undefined;
+  }
+
+  async createCategory(category: InsertCategory): Promise<Category> {
+    const [newCategory] = await db.insert(categories).values(category).returning();
+    return newCategory;
+  }
+
+  async updateCategory(id: string, category: Partial<InsertCategory>): Promise<Category | undefined> {
+    const [updated] = await db.update(categories).set(category).where(eq(categories.id, id)).returning();
+    return updated || undefined;
+  }
+
+  async deleteCategory(id: string): Promise<boolean> {
+    const result = await db.delete(categories).where(eq(categories.id, id));
     return (result.rowCount || 0) > 0;
   }
 }

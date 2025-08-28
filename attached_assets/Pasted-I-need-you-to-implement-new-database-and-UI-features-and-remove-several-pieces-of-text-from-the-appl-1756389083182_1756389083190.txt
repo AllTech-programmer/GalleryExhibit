@@ -1,0 +1,55 @@
+I need you to implement new database and UI features and remove several pieces of text from the application.
+
+Please implement the following:
+
+Museum & Category Management:
+
+Add new CRUD functionality to the admin dashboard for Museums and Categories. This means I need a way to create, read, update, and delete new museums and categories.
+
+Currently, the system is hardcoded to 6 museums and 5 categories. Please remove this limitation and make it dynamic, so I can add as many as I want. This is the top priority.
+
+Artwork Details Page:
+
+Make the 'Artwork Name' field editable in the admin dashboard. It is currently locked, and I need to be able to change the name to match a new image.
+
+Remove Text from Exhibit Section:
+
+Remove the following three text strings from the exhibit section:
+
+Photography may be restricted for this artwork
+
+Audio guide available for enhanced experience
+
+Please maintain appropriate viewing distance from all part of the exhibit section
+
+Also, remove the standalone text Audio guides enhance your experience from the exhibit section.
+
+Remove Text from Map Section:
+
+Remove all of the following instructional text from the map section of the 'Visit Locations' page:
+
+Click on any museum marker to view details and select it for directions
+
+Enter your starting location and click "Get Directions" to see the route
+
+The route will show distance, estimated travel time, and turn-by-turn directions and I need you to perform a final cleanup of the front-end display on the 'new egyptian gallery' exhibit page. There are some misplaced text elements and placeholder icons that need to be removed.
+
+Please implement the following:
+
+Remove Misplaced Text and Icons:
+
+Remove the small image icon placeholder that appears before the write-ups.
+
+Remove the specific text blocks:
+
+pharoah's golden mask2
+
+sacred canopic jars 1
+
+book of the dead papyrus 1
+
+These text elements are currently appearing behind the artwork images. Please ensure that after removing them, the images display correctly without any text or placeholder icons behind them.
+
+Code Cleanup:
+
+Identify and remove the specific HTML and CSS code responsible for rendering these text strings and the placeholder icon

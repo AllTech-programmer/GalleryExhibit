@@ -13,6 +13,7 @@ import AdminLogin from "@/pages/admin/login";
 import AdminDashboard from "@/pages/admin/dashboard";
 import AdminMuseums from "@/pages/admin/museums";
 import AdminExhibits from "@/pages/admin/exhibits";
+import AdminCategories from "@/pages/admin/categories";
 import AdminAnnouncements from "@/pages/admin/announcements";
 import NotFound from "@/pages/not-found";
 
@@ -31,6 +32,7 @@ function Router() {
           <Route path="/admin/dashboard" component={AdminDashboard} />
           <Route path="/admin/museums" component={AdminMuseums} />
           <Route path="/admin/exhibits" component={AdminExhibits} />
+          <Route path="/admin/categories" component={AdminCategories} />
           <Route path="/admin/announcements" component={AdminAnnouncements} />
           <Route component={NotFound} />
         </Switch>

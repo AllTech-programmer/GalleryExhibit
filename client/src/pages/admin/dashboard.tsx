@@ -98,6 +98,13 @@ export default function AdminDashboard() {
       description: 'Design a new exhibition',
     },
     {
+      title: 'Manage Categories',
+      href: '/admin/categories',
+      icon: Plus,
+      color: 'purple-500',
+      description: 'Organize exhibit categories',
+    },
+    {
       title: 'New Announcement',
       href: '/admin/announcements',
       icon: Plus,

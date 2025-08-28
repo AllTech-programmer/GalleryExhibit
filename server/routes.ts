@@ -23,7 +23,8 @@ import {
   insertExhibitImageSchema,
   insertAnnouncementSchema,
   insertAnnouncementImageSchema,
-  insertScheduleSchema
+  insertScheduleSchema,
+  insertCategorySchema
 } from "@shared/schema";
 
 // Configure multer for file uploads
@@ -402,6 +403,63 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const deleted = await storage.deleteSchedule(req.params.id);
       if (!deleted) {
         return res.status(404).json({ message: 'Schedule not found' });
+      }
+      res.status(204).send();
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
+
+  // Category routes
+  app.get('/api/categories', async (req, res) => {
+    try {
+      const categories = await storage.getCategories();
+      res.json(categories);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
+
+  app.get('/api/categories/:id', async (req, res) => {
+    try {
+      const category = await storage.getCategory(req.params.id);
+      if (!category) {
+        return res.status(404).json({ message: 'Category not found' });
+      }
+      res.json(category);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
+
+  app.post('/api/categories', authenticateToken, requireStaff, async (req, res) => {
+    try {
+      const categoryData = insertCategorySchema.parse(req.body);
+      const category = await storage.createCategory(categoryData);
+      res.status(201).json(category);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message });
+    }
+  });
+
+  app.put('/api/categories/:id', authenticateToken, requireStaff, async (req, res) => {
+    try {
+      const categoryData = insertCategorySchema.partial().parse(req.body);
+      const category = await storage.updateCategory(req.params.id, categoryData);
+      if (!category) {
+        return res.status(404).json({ message: 'Category not found' });
+      }
+      res.json(category);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message });
+    }
+  });
+
+  app.delete('/api/categories/:id', authenticateToken, requireStaff, async (req, res) => {
+    try {
+      const success = await storage.deleteCategory(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: 'Category not found' });
       }
       res.status(204).send();
     } catch (error: any) {
