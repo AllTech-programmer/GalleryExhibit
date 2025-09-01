@@ -23,7 +23,7 @@ export default function AdminAnnouncements() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: announcements, isLoading } = useQuery({
+  const { data: announcements, isLoading } = useQuery<AnnouncementWithImages[]>({
     queryKey: ['/api/announcements'],
     enabled: isAuthenticated,
   });

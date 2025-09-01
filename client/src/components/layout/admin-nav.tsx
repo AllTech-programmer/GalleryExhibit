@@ -40,7 +40,7 @@ export function AdminNav() {
           <Link href="/admin/dashboard">
             <div className="flex items-center space-x-2">
               <Building2 className="h-8 w-8 text-museum-gold" />
-              <span className="font-bold text-xl text-gray-800">Gallery Admin</span>
+              <span className="font-bold text-xl text-gray-800">Gallery Exhibit Admin</span>
             </div>
           </Link>
           

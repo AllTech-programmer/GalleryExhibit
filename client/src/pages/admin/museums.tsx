@@ -21,7 +21,7 @@ export default function AdminMuseums() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: museums, isLoading } = useQuery({
+  const { data: museums, isLoading } = useQuery<MuseumWithExhibits[]>({
     queryKey: ['/api/museums'],
     enabled: isAuthenticated,
   });

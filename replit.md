@@ -2,13 +2,24 @@
 
 ## Overview
 
-A full-stack web application for managing museum galleries and exhibitions. This system provides a comprehensive solution for museum staff to manage museums, exhibits, items with VR integration, announcements, and events. The application features a React frontend with modern UI components and an Express.js backend with PostgreSQL database integration using Drizzle ORM.
+A full-stack web application for managing museum galleries and exhibitions. This exhibit system provides a comprehensive solution for museum staff to manage museums, exhibits, items with VR integration, announcements, and events. The application features a React frontend with modern UI components and an Express.js backend with PostgreSQL database integration using Drizzle ORM.
 
 The system supports role-based access control with public viewing capabilities and administrative functions for museum staff. Key features include museum location mapping, exhibit management with item cataloging, VR content integration, announcement publishing with image support, and event scheduling.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+
+## Recent Changes
+
+### System Name Update (September 1, 2025)
+- Changed system name from "Gallery System" to "Gallery Exhibit" throughout the application
+- Updated main navbar, admin navigation, and documentation references
+
+### Admin Navigation Enhancement (September 1, 2025) 
+- Enhanced admin dashboard navigation with proper AdminNav component integration
+- Added navigation bar to all admin pages (dashboard, museums, exhibits, categories, announcements)
+- Fixed TypeScript typing issues in admin pages for proper data handling
 
 ## System Architecture
 

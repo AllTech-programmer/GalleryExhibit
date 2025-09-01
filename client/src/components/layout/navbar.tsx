@@ -62,7 +62,7 @@ export default function Navbar() {
             >
               <Landmark className="text-museum-gold text-2xl" />
             </motion.div>
-            <span className="text-xl font-bold text-deep-charcoal">Gallery System</span>
+            <span className="text-xl font-bold text-deep-charcoal">Gallery Exhibit</span>
           </Link>
 
           {/* Desktop Navigation */}

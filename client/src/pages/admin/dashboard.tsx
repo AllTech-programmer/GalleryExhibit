@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Building2, Palette, Megaphone, Calendar, Plus } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { AdminNav } from '@/components/layout/admin-nav';
 import AnimatedCard, { AnimatedCardGrid } from '@/components/ui/animated-card';
 import { useScrollReveal, useStaggeredAnimation } from '@/hooks/use-animations';
 import { useAuth } from '@/hooks/use-auth';
@@ -114,8 +115,10 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto px-6 py-8">
+    <>
+      <AdminNav />
+      <div className="min-h-screen bg-gray-50">
+        <div className="container mx-auto px-6 py-8">
         <motion.div
           ref={scrollRef}
           className="mb-8 scroll-reveal"
@@ -127,7 +130,7 @@ export default function AdminDashboard() {
             Admin Dashboard
           </h1>
           <p className="text-gray-600" data-testid="text-dashboard-subtitle">
-            Welcome back, {user?.username}! Manage your gallery system content and settings
+            Welcome back, {user?.username}! Manage your gallery exhibit content and settings
           </p>
         </motion.div>
 
@@ -208,7 +211,8 @@ export default function AdminDashboard() {
             </CardContent>
           </Card>
         </motion.div>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

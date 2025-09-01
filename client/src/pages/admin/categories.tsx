@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { LoadingSpinner } from '@/components/ui/loading-overlay';
+import { AdminNav } from '@/components/layout/admin-nav';
 import CategoryForm from '@/components/forms/category-form';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
@@ -66,7 +67,9 @@ export default function CategoriesPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <>
+      <AdminNav />
+      <div className="container mx-auto px-6 py-8 space-y-8">
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
@@ -160,6 +163,7 @@ export default function CategoriesPage() {
         onClose={handleFormClose}
         onSuccess={handleFormSuccess}
       />
-    </div>
+      </div>
+    </>
   );
 }
