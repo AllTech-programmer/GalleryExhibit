@@ -39,7 +39,7 @@ export default function HeroSection() {
           className="text-xl md:text-2xl mb-8"
           data-testid="text-hero-subtitle"
         >
-          Explore world-class museums and immerse yourself in culture
+          Step into a world where every artifact tells a story and every gallery holds endless wonder
         </motion.p>
         
         <motion.div
